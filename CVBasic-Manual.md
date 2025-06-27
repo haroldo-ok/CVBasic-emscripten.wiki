@@ -1,90 +1,10 @@
->>>>>>>>>>>>>>>>  CVBasic user's manual  <<<<<<<<<<<<<<<<
+#  CVBasic user's manual  
 
                      by Oscar Toledo G.
               (c) Copyright 2024 Oscar Toledo G.
                     http://nanochess.org/
 
-First developed: Feb/27/2024
-Last revision: Apr/26/2025
-
-
->>>>>>>>>>>>>>  Legal notice
-
-This software is provided 'as-is', without any express or implied warranty. 
-In no event will the author be held liable for any damages or loss arising 
-from the use of this software.
-
-It is prohibited to modify, decompile, disassemble or reverse engineer this 
-software.
-
-All trademarks are property of their respective owners.
-
-
->>>>>>>>>>>>>>  Changes in this version
-
-v0.8.1 Jun/05/2025  o MSX: Added support for Konami mapper using -konami
-                    o Solved bug in DEF FN precedence inside expressions.
-                    o Corrected bug in CHR$ and DEFINE VRAM READ for TI-99/4A.
-
-v0.8.0 Apr/26/2025  o Added support for Sega Master System using --sms
-                    o Added support for VDP.STATUS (for reading VDP status)
-                    o Added SELECT CASE / END SELECT
-                    o Added support for CHR$ in PRINT (for portable printing of
-                      arbitrary characters in the current cursor position)
-                    o Added SCROLL statement for Sega Master System.
-                    o Added BORDER flags for Sega Master System.
-                    o Added PALETTE statement for Sega Master System.
-                    o Adapted BITMAP, SCREEN, and SPRITE for Sega Master System.
-                    o Optimizes code using directly DI/EI instructions in Z80
-                      platforms if possible.
-
-v0.7.1 Oct/15/2024  o Added support for NABU PC using --nabu (with -cpm option)
-                    o Added support for USR/CALL with up to 5 arguments (only Z80)
-                    o Added DEFINE VRAM READ to read VRAM.
-                    o Added new example brinquitos.bas
-                    o Added new example vramcopy.bas
-                    o Optimizes division by 16 (Z80).
-
-v0.7.0 Sep/03/2024  o Added support for Texas Instruments TI-99/4A --ti994a
-                      (contributed by tursilion)
-                    o Added suppprt for Hanimex/Soundic Pencil II using --pencil
-                    o Added support for Tatung Einstein using --einstein
-                    o Added support for Casio PV-2000 using --pv2000
-                    o Added automatic protection code for mixer register (AY-3-8910)
-
-v0.6.0 Aug/07/2024  o Added support for Creativision / Dick Smith's Wizzard (6502
-                      processors!) using --creativision
-                    o Added support for Sord M5 computers using --sord
-                    o Added support for Memotech MTX computers using --memotech and -cpm
-                    o Added VDP() command to set VDP registers.
-                    o Added support for 16K of RAM in MSX using -ram16
-                    o Optimizes 8-bit division by power of two.
-                    o Optimizes pointer subtraction (VARPTR a(0) - VARPTR a(5))
-                    o Added peephole optimizer for Z80 backend.
-
-v0.5.1 Jun/25/2024  o Added SIGNED and UNSIGNED keywords to tag variables
-                      (both 8-bit and 16-bit) and enable signed comparisons,
-                      division, and modulo.
-                    o The MSX target now supports 0-9, - and = for CONT1.KEY.
-                    o Added new target Spectravideo SVI-318/328 (using
-                      option --svi)
-                    o Better assembler output for DATA.
-                    o Optimized addition by 256.
-                    o Optimized byte variable multiplied by 256.
-                    o Optimized extra RET generated when using RETURN.
-                    o Optimized use of Z flag.
-                    o Optimized AND/OR/XOR of constant with 8-bit variable.
-                    o Optimized code generation to avoid unnecessary PUSH/POP.
-                    o More powerful optimization taking note of register usage.
-                    o Reports open control block at end of procedure/program.
-                    o Solved bug of undetected unfinished loop at global level.
-                    o Solved bug of joystick not working in SC3000.
-                    o Solved bug when subtracting two pointers (VARPTR)
-                    o Solved bug where error would indicate wrong file (INCLUDE)
-                    o Solved bug where Megacart didn't worked with --sgm, nor
-                      the NTSC variable.
-
->>>>>>>>>>>>>>. Description
+## Description
 
 CVBasic is an integer BASIC compiler for Colecovision, MSX, Sega SG1000, Spectravideo SVI-318/328, Sord M5, Memotech MTX, Creativision, Soundic Pencil II, Tatung Einstein, Casio PV-2000, TI-99/4A, NABU PC, and Sega Master System.
 
@@ -138,14 +58,14 @@ The NABU port requires the gasm output file to be named 000001.nabu and you shou
 And finally, you can test the generated output.rom file using CoolCV, blueMSX, openMSX, or a Flash cartridge for real hardware.
 
 
->>>>>>>>>>>>>>  Supporting the developer
+##  Supporting the developer
 
 If you find CVBasic useful, please show your appreciation making a donation via Paypal ($9 USD suggested) to b-i+y-u+b-i (at) gmail.com
 
 If you find a bug, please report to same email and I'll try to look into it. Because lack of time I cannot guarantee it will be corrected.
 
 
->>>>>>>>>>>>>>  CVBasic language specification
+##  CVBasic language specification
   
 Execution starts at the first line of the BASIC program.
 
@@ -1074,7 +994,7 @@ The following statements are available:
     crash (like trying to change a carpet while standing over it).
         
 
->>>>>>>>>>>>>>  Expression syntax
+##  Expression syntax
 
 The expression syntax is like a calculator.
 
@@ -1202,7 +1122,7 @@ The expression parser will take advantage of 8-bit variables and numbers to opti
     value otherwise.
     
 
->>>>>>>>>>>>>>  Useful VRAM addresses
+##  Useful VRAM addresses
 
 Currently CVBasic handles in its own the bitmap, color and sprites tables.
 
@@ -1215,7 +1135,7 @@ See the included example viboritas.bas for examples.
 For Sega Master System the screen is a 32x28 grid located at the VRAM addresses $3800-$3dff. It can be accessed using VPOKE and VPEEK. SMS uses two bytes for each pattern to display on the screen, the first byte is the pattern number, and the second byte are flags. See the SCREEN statement for further details on the flags.
 
 
->>>>>>>>>>>>>>  Assembly language interfacing
+##  Assembly language interfacing
 
 The USR expression and the CALL statement allow you to call assembly language
 modules from inside CVBasic programs. Note the label name for assembly
@@ -1241,7 +1161,7 @@ How your function should look:
     ASM                RET
     
     
->>>>>>>>>>>>>>  Some further notes
+##  Some further notes
 
 A program’s execution is sequential unless interrupted by GOTO or GOSUB. In any
 of your programs, you should put GOTO at the end of the main block, otherwise
@@ -1279,7 +1199,7 @@ You can measure your program by checking the generated LST file created by
 the assembler.
          
      
->>>>>>>>>>>>>>  Permissions in Mac OS X and Linux
+##  Permissions in Mac OS X and Linux
 
 The provided executables for both Mac OS X and Linux probably will not have
 the right permissions when uncompressed.
@@ -1295,14 +1215,14 @@ while at CVBasic directory:
   ./cvbasic game.bas game.asm
 
 
->>>>>>>>>>>>>>  Useful links
+##  Useful links
 
 CoolCV emulator
 
   https://forums.atariage.com/topic/240800-coolcv-emulator-for-mac-os-x-linux-windows-and-raspberry/
 
   
->>>>>>>>>>>>>>  Acknowledgments
+##  Acknowledgments
 
 Thanks to following members of Atariage for contributing valuable suggestions:
 
