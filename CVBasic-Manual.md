@@ -504,8 +504,13 @@ The following statements are available:
 
      Restores the READ pointer to start at the provided label.
 
+```basic
   READ var
+```
+
+```basic
   READ BYTE var
+```
 
      Reads a 16-bit value and puts it into the variable var.
 
@@ -514,11 +519,14 @@ The following statements are available:
      Make sure you pair correctly READ/DATA and READ BYTE/DATA BYTE,
      as otherwise the internal pointer will get desynchronized.
 
+
+```basic
   DATA constant_expr[,constant_expr]
   DATA BYTE constant_expr[,constant_expr]
   DATA BYTE string
   DATA VARPTR a
   DATA VARPTR b(constant_expr)
+```
 
      Defines 16-bit data to be stored in program memory, or also 8-bit data.
 
@@ -528,17 +536,28 @@ The following statements are available:
 
      All data contained in DATA can also be accessed using the familiar
      array-indexing syntax, like this:
-    
+  
+```basic
        FOR A=0 TO 4
        PRINT AT #TABLE(A),"Z"
        NEXT A
       
        #TABLE:
        DATA 21,42,63,84,105
+```
 
+```basic
   DEFINE CHAR char_num,total,label
-  DEFINE CHAR char_num,total,VARPTR array(expr)
+```
+
+```basic
+  DEFINE CHAR char_num,total,VARPTR 
+array(expr)
+```
+
+```basic
   DEFINE CHAR PLETTER char_num,total,label
+```
 
      Loads graphics into VRAM.
 
@@ -565,9 +584,17 @@ The following statements are available:
      with the Pletter compressor (TMSColor does the compression if you give the
      option -z)
 
+```basic
   DEFINE COLOR char_num,total,label
+```
+
+```basic
   DEFINE COLOR char_num,total,VARPTR array(expr)
+```
+
+```basic
   DEFINE COLOR PLETTER char_num,total,label
+```
 
      Loads color into VRAM. This sentence isn't used on Sega Master System.
 
