@@ -845,26 +845,39 @@ array(expr)
          PRINT AT 767,"A"  ' Bottom-right corner
 ```
 
+```basic
   PRINT expr
   PRINT <const>expr     ' Right-aligned with zeroes to 'const' size.
   PRINT <.const>expr    ' Right-aligned with spaces to 'const' size.
+```
 
      Displays expr as an ASCII number using characters between 48 and 57.
 
      Example:
 
+```basic
         PRINT AT 8,"Score:",<5>#score,"00"
+```
 
+```basic
   PRINT CHR$(expr)
+```
 
      Displays expr as a character on the video screen.
 
      Example:
- 
-        PRINT CHR$(65)
 
+ ```basic
+        PRINT CHR$(65)
+```
+
+```basic
   BORDER color
+```
+
+```basic
   BORDER color,flags
+```
 
      Select the border color. It can be a number from 0 to 15.
 
@@ -873,13 +886,24 @@ array(expr)
         bit 1 = Horizontal scrolling disabled on rows 0-1.
         bit 2 = Vertical scrolling disabled on columns 24-31.
 
+```basic
   SCROLL x, y
+```
 
      Sets the pixel scrolling for Sega Master System background.
 
+```basic
   PALETTE register, color
+ta_bytmm
+```
+
+```basic
   PALETTE LOAD array_data_byte
+```
+
+```basic
   PALETTE LOAD VARPTR array_data_byte(0)
+```
 
      Sets a single palette register (0-31) to the color (0-63). Color bits are
      specified in a single byte as 00BBGGRR (two bits each for red, green, and
@@ -909,7 +933,9 @@ array(expr)
            6 - Dark red.        e - Gray.  
            7 - Cyan.            f - White.
 
+```basic
   MODE 1
+```
 
      Select the video mode 1. This is a high-resolution video mode where
      you can address each pixel individually.
@@ -918,7 +944,9 @@ array(expr)
      preloaded font for the screen, you should load individually the
      graphics needed at any time.
 
+```basic
   MODE 2
+```
 
      This video is pretty similar to MODE 0, except it is faster for defining
      bitmaps for the characters. Also, there is a limitation where the color for
@@ -926,7 +954,9 @@ array(expr)
 
      VRAM addresses $2000-$201f contain the color for the characters group.
 
+```basic
   MODE 4
+```
 
      It is only available on Sega Master System, and it is the only mode supported
      in this console. VRAM $0000-$1fff are setup as background bitmaps, $2000-$37ff
@@ -934,28 +964,39 @@ array(expr)
      for the sprites attributes. The unused portion $3e00-$3eff and $3f40-$3f7f 
      can be used for extra sprites (sprite numbers 120-123 and 125)
 
+```basic
   SCREEN DISABLE
+```
 
     Disables the video output. The current color of the border will fill the
     screen (can be set up using the BORDER statement). The video can be enabled
     again with SCREEN ENABLE or using a MODE statement.
 
+```basic
   SCREEN ENABLE
+```
 
     Enables the video output (preserves the previous video mode set by MODE).
 
+```basic
   SCREEN label[,origin_offset,target_offset,cols,rows]
+```
+
+```basic
   SCREEN label[,origin_offset,target_offset,cols,rows,origin_width]
+```
 
     This statement is the fastest way to copy screen data to video. Using only
     "SCREEN label” copies a full screen of 32x24 characters to video.
 
     'label' points to a label inside your program containing the data for the
     screen, similar to this:
-    
+
+```basic
       my_screen:
-         DATA BYTE "Top-left corner..." ' It continues...
-        
+         DATA BYTE "Top-left corner..." ' It continues...      
+```
+
     origin_offset is the offset inside the origin data.
     target_offset is the offset (0-767) inside the target video screen.
     cols is the horizontal size (number of columns) of your copy.
@@ -970,9 +1011,11 @@ array(expr)
     
     Label can be also a 8-bit array for dynamically drawn elements.
     
+```basic
         DIM tile(4)
         
         SCREEN tile,0,0,2,2
+```
 
     For the Sega Master System the source offset, target offset, and width are
     automatically multiplied by 2, because each character in the screen uses
@@ -985,11 +1028,13 @@ array(expr)
         bit 3 - Uses sprite palette if set.
         bit 4 - The tile will be drawn on top of sprites.
 
+```basic
   BITMAP "00000000"
   BITMAP "00001111"
   
   BITMAP "________"
   BITMAP "____XXXX"
+```
   
     Allows you to draw using binary.
 
@@ -1010,11 +1055,12 @@ array(expr)
     The colors for each pixel are specified by using hexadecimal digits 1 to 9,
     and A to F.
 
-
+```basic
   PLAY SIMPLE
   PLAY SIMPLE NO DRUMS
   PLAY FULL
   PLAY FULL NO DRUMS
+```
   
     Activates music player and selects the type of music played, SIMPLE only
     uses two channels, allowing the programmer to use SOUND 2 for sound effects
@@ -1030,25 +1076,32 @@ array(expr)
     Notice that the music player will update the sound channels on every video
     frame.
 
-
+```basic
   PLAY NONE
+```
   
     Deactivate the music player. Following this the programmer should turn off all
     the sound channels, using this code for Colecovision or SG1000:
     
+```basic
       SOUND 0,,0
       SOUND 1,,0
       SOUND 2,,0
       SOUND 3,,0
+```
 
     For MSX you need to do this:
 
+```basic
       SOUND 5,,0
       SOUND 6,,0
       SOUND 7,,0
       SOUND 9,,$38
+```
 
+```basic
   PLAY label
+```
   
     Plays the music pointed by 'label'.
     
@@ -1056,7 +1109,8 @@ array(expr)
     
     Music must be in this format: (each MUSIC statement can contain up to 4
     arguments)
-    
+ 
+ ```basic  
         label:  DATA BYTE 8         ' Ticks per note (there are 50 ticks per second)
                 MUSIC F4,A4#,C5
                 MUSIC S,S,S
@@ -1069,6 +1123,7 @@ array(expr)
                 MUSIC S,S,-
                 MUSIC S,-,-
                 MUSIC S,-,-
+```
                 
     Identifiers for notes: Note C, D, E, F, G, A, B followed by an octave (2-6), C7
                            is also available.
@@ -1108,7 +1163,9 @@ array(expr)
     If you are using bank-switching you can play music from a different bank
     (see BANK SELECT).
 
+```basic
   PLAY OFF
+```
   
     Stops music, if music is currently playing.
     
