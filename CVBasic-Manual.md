@@ -620,9 +620,17 @@ array(expr)
      with the Pletter compressor (TMSColor does the compression if you give the
      option -z)
 
+```basic
   DEFINE SPRITE sprite_num,total,label
+```
+
+```basic
   DEFINE SPRITE sprite_num,total,VARPTR array(expr)
+```
+
+```basic
   DEFINE SPRITE PLETTER sprite_num,total,label
+```
 
      Loads sprites into VRAM
 
@@ -643,9 +651,17 @@ array(expr)
      with the Pletter compressor (TMSColor does the compression if you give the
      option -z)
 
+```basic
   DEFINE VRAM address,length,label
+```
+
+```basic
   DEFINE VRAM address,length,VARPTR array(expr)
+```
+
+```basic
   DEFINE VRAM PLETTER address,length,label
+```
 
      Copies data from "label" into VRAM address "address".
      The total of bytes is defined by "length".
@@ -657,8 +673,13 @@ array(expr)
      with the Pletter compressor (TMSColor does the compression if you give the
      option -z)
 
+```basic
   DEFINE VRAM READ address,length,label
+```
+
+```basic
   DEFINE VRAM READ address,length,VARPTR array(expr)
+```
 
      Copies data from VRAM address "address" into "label".
      The total of bytes is defined by "length".
@@ -666,10 +687,21 @@ array(expr)
      The VARPTR expression allows choosing the origin from an offset inside an
      array.
 
+```basic
   SOUND 0,[value 10 bits],[vol 0-15]
+```
+
+```basic
   SOUND 1,[value 10 bits],[vol 0-15]
+```
+
+```basic
   SOUND 2,[value 10 bits],[vol 0-15]
+```
+
+```basic
   SOUND 3,[control 4 bits],[vol 0-15]
+```
 
      Allows to generate tones on the SN76489 sound processor. Volume values
      are 0 for no sound and 15 for the highest sound.
@@ -693,11 +725,13 @@ array(expr)
      If you use the music player, the SOUND capabilities are affected. Refer
      to the PLAY statement later for further information.
 
+```basic
   SOUND 5,[VALUE 12 bits],[VOL 0-15]       Channel A
   SOUND 6,[VALUE 12 bits],[VOL 0-15]       Channel B
   SOUND 7,[VALUE 12 bits],[VOL 0-15]       Channel C
   SOUND 8,[VALUE 16 bits],[TYPE 0-15]      Volume envelope (frequency/shape)
   SOUND 9,[NOISE 5 bits],[MIX]      Noise and mix register ($b8 value by default)
+```
 
      Allows to generate tones on the AY-3-8910 sound processor (MSX). Volume
      values are 0 for no sound and 15 for the highest sound.
@@ -712,8 +746,13 @@ array(expr)
      NOTE: USE ONLY VALUES $80-$BF FOR MIX BECAUSE ANY VALUE OUTSIDE THIS
            CAN BURN YOUR MSX HARDWARE.
 
+```basic
   SPRITE index,y,x,f,c
+```
+
+```basic
   SPRITE index,y,x,f
+```
 
      The first parameter indicates the number of the sprite (0-31).
 
@@ -748,8 +787,13 @@ array(expr)
      SPRITE 0,$d0,0,0,0 forces sprites 1-31 to disappear even if active.
 
 
+```basic
   SPRITE FLICKER ON
+```
+
+```basic
   SPRITE FLICKER OFF
+```
 
      Turns sprite flicker on and off. By default, CVBasic will start with
      SPRITE FLICKER ON, this enables a code snippet that cycles sprites on
@@ -760,17 +804,23 @@ array(expr)
      borders, overlapping sprites in different depths, or using the
      SPRITE 0,$d0,0,0,0 trick.
 
+```basic
   OUT port,data
+```
 
      It outputs "data" in the hardware port "port". Not available in 6502 targets.
 
+```basic
   CLS
+```
 
      Clears the screen. The screen buffer is filled with the value 32 (equivalent to ASCII space character).
 
      Also, it resets the internal cursor position to the top-left corner of the screen.
 
+```basic
   PRINT [AT [expr]][,]["string"]
+```
 
      Prints the given string at the current cursor coordinate (or
      selected via the AT value 0 to 767).
@@ -788,10 +838,12 @@ array(expr)
 
      Examples of positioning:
 
+```basic
          PRINT AT 0,"A"    ' Upper-left corner
          PRINT AT 31,"A"   ' Upper-right corner
          PRINT AT 736,"A"  ' Bottom-left corner
          PRINT AT 767,"A"  ' Bottom-right corner
+```
 
   PRINT expr
   PRINT <const>expr     ' Right-aligned with zeroes to 'const' size.
