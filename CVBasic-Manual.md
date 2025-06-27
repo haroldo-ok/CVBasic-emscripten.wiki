@@ -1169,9 +1169,14 @@ ta_bytmm
   
     Stops music, if music is currently playing.
     
-
+```basic
   DEF FN func = RANDOM % 10
+```
+
+```basic
   DEF FN screen_off(row, col) = (row * 32 + col)
+```
+
   DEF FN resetsprite(number) = SPRITE number,$d1,0,0,0
 
     Allows to define functions with any number of arguments.
