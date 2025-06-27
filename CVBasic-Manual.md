@@ -11,13 +11,13 @@ CVBasic is an integer BASIC compiler for Colecovision, MSX, Sega SG1000, Spectra
 It works as a cross-compiler over a PC and generates assembler code that can be processed by Gasm80.
 
 Platforms requirements:
-  o PC with Windows XP or better.
-  o macOS X 10.6 or better (universal 32/64-bit binary)
-  o Linux.
+- PC with Windows XP or better.
+- macOS X 10.6 or better (universal 32/64-bit binary)
+- Linux.
 
 The current limitations are:
-  o ASM cannot be used inside DEF FN.
-  o Using PRINT for numbers always show numbers as unsigned from 0 to 65535.
+- ASM cannot be used inside DEF FN.
+- Using PRINT for numbers always show numbers as unsigned from 0 to 65535.
 
 Usage:
   
