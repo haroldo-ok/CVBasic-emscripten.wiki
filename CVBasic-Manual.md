@@ -362,6 +362,8 @@ END IF
 Decision statement. The first statement is taken if the expression result
 is non-zero.
 
+### `ON` statement
+
 ```basic
 ON expr GOTO [label],[label],[label]
 ```
@@ -411,6 +413,7 @@ This statement can be made faster in execution using the FAST modifier,
 it will avoid checking boundaries, but if your list of labels doesn't cover
 the full expression range then your PROGRAM WILL CRASH.
 
+### `SELECT` statement
 ```basic
 SELECT CASE expr
 	CASE 1
@@ -426,6 +429,7 @@ It evaluates the expression, and selects the statements to execute from the
 CASE statements. CASE ELSE should be the last statement if it is required to
 handle non-specified values. You can exit using EXIT SELECT.
 
+### `ON FRAME` statement
 ```basic
 ON FRAME GOSUB label
 ```
@@ -445,24 +449,29 @@ stack will overflow.
 If you are using bank-switching the procedure should be located in bank 0
 (this is after BANK ROM and before any BANK number statement).
 
+### `POKE` statement
 ```basic
 POKE address,data
 ```
   
 Poke memory with data.
 
+### `VPOKE` statement
 ```basic
 VPOKE address,data
 ```
 
 Poke VRAM with data.
 
+### `WAIT` statement
 ```basic
 WAIT
 ```
   
 Waits for the next frame interruption (1/60 of a second for NTSC or 1/50
 of a second for PAL)
+
+### `OPTION` statement
 
 ```basic
 OPTION WARNINGS ON
@@ -489,6 +498,8 @@ OPTION EXPLICIT OFF
 
 Makes it mandatory to declare each variable with DIM before said variable
 can be used.
+
+### `DIM` statement
 
 ```basic
 DIM variable
@@ -523,11 +534,14 @@ The DIM statement is like a directive, it doesn't generate code
 and it can appear anywhere in the program. The definition will start
 from the line of the DIM statement.
 
+### `RESTORE` statement
 ```basic
 RESTORE label
 ```
 
 Restores the READ pointer to start at the provided label.
+
+### `READ` statement
 
 ```basic
 READ var
@@ -544,6 +558,8 @@ It can also read an 8-bit value and put it into the variable var.
 Make sure you pair correctly READ/DATA and READ BYTE/DATA BYTE,
 as otherwise the internal pointer will get desynchronized.
 
+
+### `DATA` statement
 
 ```basic
 DATA constant_expr[,constant_expr]
@@ -570,6 +586,8 @@ NEXT A
 #TABLE:
 DATA 21,42,63,84,105
 ```
+
+### `DEFINE CHAR` statement
 
 ```basic
 DEFINE CHAR char_num,total,label
@@ -608,6 +626,8 @@ Use the optional argument PLETTER to indicate that the data is compressed
 with the Pletter compressor (TMSColor does the compression if you give the
 option -z)
 
+### `DEFINE COLOR` statement
+
 ```basic
 DEFINE COLOR char_num,total,label
 ```
@@ -644,6 +664,8 @@ Use the optional argument PLETTER to indicate that the data is compressed
 with the Pletter compressor (TMSColor does the compression if you give the
 option -z)
 
+### `DEFINE SPRITE` statement
+
 ```basic
 DEFINE SPRITE sprite_num,total,label
 ```
@@ -674,6 +696,8 @@ array so you can do animation easily.
 Use the optional argument PLETTER to indicate that the data is compressed
 with the Pletter compressor (TMSColor does the compression if you give the
 option -z)
+
+### `DEFINE VRAM` statement
 
 ```basic
 DEFINE VRAM address,length,label
@@ -710,6 +734,8 @@ The total of bytes is defined by "length".
 
 The VARPTR expression allows choosing the origin from an offset inside an
 array.
+
+### `SOUND` statement
 
 ```basic
 SOUND 0,[value 10 bits],[vol 0-15]
@@ -768,6 +794,8 @@ to the PLAY statement later for further information.
 
 NOTE: USE ONLY VALUES $80-$BF FOR MIX BECAUSE ANY VALUE OUTSIDE THIS
 CAN BURN YOUR MSX HARDWARE.
+
+### `SPRITE` statement
 
 ```basic
 SPRITE index,y,x,f,c
