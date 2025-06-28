@@ -1245,7 +1245,7 @@ Calls assembly function NAME with one argument in HL (or Y,A for 6502)
 (Up to five arguments in Z80. HL, DE, BC, IX and IY).
 
 ```basic
-  ASM code
+ASM code
 ```
   
 Allows you to insert assembly code code directly into your source code.
@@ -1253,7 +1253,7 @@ The line content is copied directly to the output. It's also very useful
 to include assembly code modules, like this:
     
 ```basic
-        ASM INCLUDE "yourfile.asm"
+ASM INCLUDE "yourfile.asm"
 ```
 
 ```basic
@@ -1269,40 +1269,40 @@ to include assembly code modules, like this:
   BANK ROM 1024
 ```
 
-    This statement allows you to use 128K-1024K cartridges for your program
-    (Opcode's Megacart for the Colecovision, ASCII 16K mapper for MSX, and
-    SMS Sega Mapper for SG1000).
-    
-    It should be the very first statement in your program. 128 allows for
-    8 banks, 256 allows for 16 banks, 512 allows for 32 banks, and 1024 allows
-    for 64 banks. Each bank measures 16 kilobytes.
+This statement allows you to use 128K-1024K cartridges for your program
+(Opcode's Megacart for the Colecovision, ASCII 16K mapper for MSX, and
+SMS Sega Mapper for SG1000).
 
-    After this statement, your CVBasic program will continue at bank 0 (the
-    global bank).
+It should be the very first statement in your program. 128 allows for
+8 banks, 256 allows for 16 banks, 512 allows for 32 banks, and 1024 allows
+for 64 banks. Each bank measures 16 kilobytes.
 
-    In bank 0 you should have global procedures and data that are shared by
-    all your banks.
+After this statement, your CVBasic program will continue at bank 0 (the
+global bank).
 
-```basic
-  BANK 1-63
-```
-
-    Select the bank for the following code/data of your program. Each bank can
-    contain up to 16319 bytes, and it is located in a separate area from the
-    bank 0.
-
-    Although you can use banks in any order, you cannot repeat bank numbers or
-    use BANK 0 (this is done for you when using BANK ROM).
+In bank 0 you should have global procedures and data that are shared by
+all your banks.
 
 ```basic
-  BANK SELECT 1-63
+BANK 1-63
 ```
 
-    Selects a bank to access for the following statements. You can call
-    procedures in the bank, or access data from the bank.
+Select the bank for the following code/data of your program. Each bank can
+contain up to 16319 bytes, and it is located in a separate area from the
+bank 0.
 
-    BANK SELECT only can be used inside bank 0, otherwise, CVBasic will
-    crash (like trying to change a carpet while standing over it).
+Although you can use banks in any order, you cannot repeat bank numbers or
+use BANK 0 (this is done for you when using BANK ROM).
+
+```basic
+BANK SELECT 1-63
+```
+
+Selects a bank to access for the following statements. You can call
+procedures in the bank, or access data from the bank.
+
+BANK SELECT only can be used inside bank 0, otherwise, CVBasic will
+crash (like trying to change a carpet while standing over it).
         
 
 ##  Expression syntax
@@ -1313,142 +1313,152 @@ The usual precedence rules apply to expression operators. Addition and
 subtraction have lower precedence than multiplication and division. This means
 1 + 2 * 3 = 7 not 9.
 
-The expression parser will take advantage of 8-bit variables and numbers to optimize the code. If you want a variable to "become" 16-bit you need for example to add a 16-bit number to it.
+The expression parser will take advantage of 8-bit variables and numbers to optimize the code.
+If you want a variable to "become" 16-bit you need for example to add a 16-bit number to it.
 
 ```basic  
-  A=5               ' Decimal number (16 bits)
-  A=5.              ' Decimal number (8 bits)
-  A=$1000           ' Hexadecimal number
-  A=&10101          ' Binary number
-                    
-  A="C"             ' ASCII code for letter (8 bits)
-  A=B               ' Simple assignment
-  A=A+B             ' Simple addition
-  A=A-B             ' Simple subtraction
-  A=A*B             ' Simple multiplication
-                    ' Multiplication by 2/4/8/16/32/64/128/256 is
-                    ' internally optimized.
-  A=A/B             ' Simple unsigned division.
-  A=A%B             ' Simple unsigned remainder.
-  A=(A+B)-C
-  A=A AND B
-  A=A OR B          
-  A=A XOR B
-  A=NOT A
-  A=-A
-  A=A=B             ' If A and B are the same the result is $ffff (-1) else zero
-  A=A<>B
-  A=A<B
-  A=A>B
-  A=A<=B
-  A=A>=B
-  A=PEEK(expr)      ' Reads a memory location
-                    ' PEEK always reads 8-bit data that can be processed in
-                    ' an expression.
-  A=VPEEK(expr)     ' Reads a VRAM memory location
-                    ' VPEEK always reads 8-bit data that can be processed in
-                    ' an expression.
-  A=ABS(expr)       ' Gets the absolute value of the expression (non-negative)
-  A=SGN(expr)       ' Gets sign of expression (-1, 0 or 1)
-  A=array(expr)     ' Accesses an array. The array can be defined with DIM or label for DATA
-  array(expr)=A     ' Writes data to an array. The array can be defined with DIM.
-                    ' DATA is not writable
+A=5               ' Decimal number (16 bits)
+A=5.              ' Decimal number (8 bits)
+A=$1000           ' Hexadecimal number
+A=&10101          ' Binary number
+				
+A="C"             ' ASCII code for letter (8 bits)
+A=B               ' Simple assignment
+A=A+B             ' Simple addition
+A=A-B             ' Simple subtraction
+A=A*B             ' Simple multiplication
+				' Multiplication by 2/4/8/16/32/64/128/256 is
+				' internally optimized.
+A=A/B             ' Simple unsigned division.
+A=A%B             ' Simple unsigned remainder.
+A=(A+B)-C
+A=A AND B
+A=A OR B          
+A=A XOR B
+A=NOT A
+A=-A
+A=A=B             ' If A and B are the same the result is $ffff (-1) else zero
+A=A<>B
+A=A<B
+A=A>B
+A=A<=B
+A=A>=B
+A=PEEK(expr)      ' Reads a memory location
+				' PEEK always reads 8-bit data that can be processed in
+				' an expression.
+A=VPEEK(expr)     ' Reads a VRAM memory location
+				' VPEEK always reads 8-bit data that can be processed in
+				' an expression.
+A=ABS(expr)       ' Gets the absolute value of the expression (non-negative)
+A=SGN(expr)       ' Gets sign of expression (-1, 0 or 1)
+A=array(expr)     ' Accesses an array. The array can be defined with DIM or label for DATA
+array(expr)=A     ' Writes data to an array. The array can be defined with DIM.
+				' DATA is not writable
 
-  A=USR NAME        ' Calls assembly function NAME (all in uppercase) without
-                    ' arguments, and expects a result in HL.
-  A=USR NAME(expr)  ' Calls assembly function NAME with one argument in HL, and
-                    ' expects a result in HL (or Y,A for 6502).
-  A=USR NAME(expr1,expr2) 'Calls assembly function NAME with one argument in HL
-                    ' and the second one in DE (third would be BC, fourth would
-                    ' be IX, and fifth would be IY). Only for Z80.
+A=USR NAME        ' Calls assembly function NAME (all in uppercase) without
+				' arguments, and expects a result in HL.
+A=USR NAME(expr)  ' Calls assembly function NAME with one argument in HL, and
+				' expects a result in HL (or Y,A for 6502).
+A=USR NAME(expr1,expr2) 'Calls assembly function NAME with one argument in HL
+				' and the second one in DE (third would be BC, fourth would
+				' be IX, and fifth would be IY). Only for Z80.
 
-  #A=VARPTR B       'Gets a pointer to a variable. Useful when linking assembler routines.
+#A=VARPTR B       'Gets a pointer to a variable. Useful when linking assembler routines.
 
-  #A=VARPTR C(0)    'Gets a pointer to an array. Can be defined with DIM or label for DATA.
+#A=VARPTR C(0)    'Gets a pointer to an array. Can be defined with DIM or label for DATA.
 ```
 
 ```basic
-  CONT              'Contains the state of both controllers.
-  CONT.UP           'Non-zero if any controller pointing up
-  CONT.DOWN         'Non-zero if any controller pointing down
-  CONT.LEFT         'Non-zero if any controller pointing left
-  CONT.RIGHT        'Non-zero if any controller pointing right
-  CONT.BUTTON       'Non-zero if any controller left button is pressed.
-  CONT.BUTTON2      'Non-zero if any controller right button is pressed.
-  CONT.KEY          'Current pressed key in any controller (0-9 for numbers, 10-*, 11-#, 15-Not pressed)
+CONT              'Contains the state of both controllers.
+CONT.UP           'Non-zero if any controller pointing up
+CONT.DOWN         'Non-zero if any controller pointing down
+CONT.LEFT         'Non-zero if any controller pointing left
+CONT.RIGHT        'Non-zero if any controller pointing right
+CONT.BUTTON       'Non-zero if any controller left button is pressed.
+CONT.BUTTON2      'Non-zero if any controller right button is pressed.
+CONT.KEY          'Current pressed key in any controller (0-9 for numbers, 10-*, 11-#, 15-Not pressed)
 
-  CONT1             'Contains the state of the first controller.
-  CONT1.UP          'Non-zero if controller pointing up
-  CONT1.DOWN        'Non-zero if controller pointing down
-  CONT1.LEFT        'Non-zero if controller pointing left
-  CONT1.RIGHT       'Non-zero if controller pointing right
-  CONT1.BUTTON      'Non-zero if the controller left button is pressed.
-  CONT1.BUTTON2     'Non-zero if the controller right button is pressed.
-  CONT1.KEY         'Current pressed key (0-9 for numbers, 10-*, 11-#, 15-Not pressed)
+CONT1             'Contains the state of the first controller.
+CONT1.UP          'Non-zero if controller pointing up
+CONT1.DOWN        'Non-zero if controller pointing down
+CONT1.LEFT        'Non-zero if controller pointing left
+CONT1.RIGHT       'Non-zero if controller pointing right
+CONT1.BUTTON      'Non-zero if the controller left button is pressed.
+CONT1.BUTTON2     'Non-zero if the controller right button is pressed.
+CONT1.KEY         'Current pressed key (0-9 for numbers, 10-*, 11-#, 15-Not pressed)
 
-  CONT2             'Contains the state of the second controller.
-  CONT2.UP          'Non-zero if controller pointing up
-  CONT2.DOWN        'Non-zero if controller pointing down
-  CONT2.LEFT        'Non-zero if controller pointing left
-  CONT2.RIGHT       'Non-zero if controller pointing right
-  CONT2.BUTTON      'Non-zero if the controller left button is pressed.
-  CONT2.BUTTON2     'Non-zero if the controller right button is pressed.
-  CONT2.KEY         'Current pressed key (0-9 for numbers, 10-*, 11-#, 15-Not pressed)
+CONT2             'Contains the state of the second controller.
+CONT2.UP          'Non-zero if controller pointing up
+CONT2.DOWN        'Non-zero if controller pointing down
+CONT2.LEFT        'Non-zero if controller pointing left
+CONT2.RIGHT       'Non-zero if controller pointing right
+CONT2.BUTTON      'Non-zero if the controller left button is pressed.
+CONT2.BUTTON2     'Non-zero if the controller right button is pressed.
+CONT2.KEY         'Current pressed key (0-9 for numbers, 10-*, 11-#, 15-Not pressed)
 ```
 
 ```basic
-  RANDOM
+RANDOM
 ```
-    Produces a pseudo-random value between 0 and 65535.
-    The value produced is different each time.
+
+Produces a pseudo-random value between 0 and 65535.
+The value produced is different each time.
     
 ```basic
-  RANDOM(range)
-```
-    Produces a pseudo-random value between 0 and range-1.
-    The value produced is different each time.
-
-```basic
-  LEN(string)
-```
-    Returns the length of a string. Very useful in combination
-    with DEF FN, for example, for creating strings centered on
-    the screen.   
-
-```basic
-  POS(expr)
-```
-    Returns the current screen position (useful for PRINT AT)
-    The expression is analyzed but no code is generated.
-
-```basic
-  INP(expr)
-```
-    Reads 8-bit data from the I/O port expr. Not available in 6502 targets.
-
-```basic
-  FRAME
-```
-    Returns the current frame number (0-65535, it cycles back to
-    0 after reaching 65535)
-
-```basic
-  NTSC
-```
-    Returns 1 if the Colecovision is an NTSC console, otherwise
-    returns zero.
-
-```basic
-  VDP.STATUS
-    Returns the current status of the Video Display Processor. It is
-    updated on each video frame.
+RANDOM(range)
 ```
 
+Produces a pseudo-random value between 0 and range-1.
+The value produced is different each time.
+
 ```basic
-  MUSIC.PLAYING
+LEN(string)
 ```
-    Returns zero if music is not currently playing, returns a non-zero
-    value otherwise.
+
+Returns the length of a string. Very useful in combination
+with DEF FN, for example, for creating strings centered on
+the screen.   
+
+```basic
+POS(expr)
+```
+
+Returns the current screen position (useful for PRINT AT)
+The expression is analyzed but no code is generated.
+
+```basic
+INP(expr)
+```
+
+Reads 8-bit data from the I/O port expr. Not available in 6502 targets.
+
+```basic
+FRAME
+```
+
+Returns the current frame number (0-65535, it cycles back to
+0 after reaching 65535)
+
+```basic
+NTSC
+```
+
+Returns 1 if the Colecovision is an NTSC console, otherwise
+returns zero.
+
+```basic
+VDP.STATUS
+```
+
+Returns the current status of the Video Display Processor. It is
+updated on each video frame.
+
+```basic
+MUSIC.PLAYING
+```
+
+Returns zero if music is not currently playing, returns a non-zero
+value otherwise.
     
 
 ##  Useful VRAM addresses
@@ -1472,13 +1482,13 @@ language modules is translated to uppercase.
 
 CVBasic expect the following conventions to be preserved:
 
-    Before calling:
-    
-    HL = Value of first argument (or trash)
+Before calling:
 
-    After calling:
+`HL = Value of first argument (or trash)`
 
-    HL = Value from assembly language module (only USR expression)
+After calling:
+
+`HL = Value from assembly language module (only USR expression)`
 
 If your module changes the address of the Stack Pointer (SP) then there is
 a high probability that the CVBasic program will crash.
@@ -1486,9 +1496,9 @@ a high probability that the CVBasic program will crash.
 How your function should look:
 
 ```basic
-    ASM MYFUNCTION:    
-    ASM                ; ... your code...
-    ASM                RET
+ASM MYFUNCTION:    
+ASM                ; ... your code...
+ASM                RET
 ```
     
     
@@ -1501,14 +1511,14 @@ execution could run in undesirable ways. For example:
 Example 1:
 
 ```basic
-    A = 5
-  stop:	GOTO stop	' Prevents CVBasic running out of ROM
+        A = 5
+stop:	GOTO stop	' Prevents CVBasic running out of ROM
 ```
 
 Example 2:
 
 ```basic
-    A = 5
+          A = 5
   stop:   GOTO stop	' Prevents execution running inside procedure
 
   test:	PROCEDURE
@@ -1542,8 +1552,10 @@ the right permissions when uncompressed.
 
 So is suggested to run these commands in your CVBasic directory:
 
-  chmod 755 cvbasic
-  chmod 755 cvbasic_linux
+```console
+chmod 755 cvbasic
+chmod 755 cvbasic_linux
+```
 
 If your CVBasic directory is not in the current path you can run it using this
 while at CVBasic directory:
@@ -1555,16 +1567,16 @@ while at CVBasic directory:
 
 CoolCV emulator
 
-  https://forums.atariage.com/topic/240800-coolcv-emulator-for-mac-os-x-linux-windows-and-raspberry/
+- https://forums.atariage.com/topic/240800-coolcv-emulator-for-mac-os-x-linux-windows-and-raspberry/
 
   
 ##  Acknowledgments
 
 Thanks to following members of Atariage for contributing valuable suggestions:
 
-  ARTRAG
-  gemintronic
-  Kiwi
-  pixelboy
-  visrealm
-  youki
+- ARTRAG
+- gemintronic
+- Kiwi
+- pixelboy
+- visrealm
+- youki
