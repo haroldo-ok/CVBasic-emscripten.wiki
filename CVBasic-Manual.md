@@ -107,6 +107,7 @@ All variables are initialized with the value 0 (zero) when they are created.
 
 The following statements are available:
 
+### Comments
 ```basic
 REM comment      
 ' comment
@@ -115,6 +116,7 @@ REM comment
 Everything between REM and the end of the line is treated by the compiler
 as a comment.
 
+### `SIGNED` statement
 ```basic
 SIGNED name[,name]
 ```
@@ -127,6 +129,7 @@ adds extra code to extend sign on operations, and do signed comparisons.
 Typically you can develop your programs without using this keyword, but it's
 available if you really need it.
 
+### `UNSIGNED` statement
 ```basic
 UNSIGNED name[,name]
 ```
@@ -135,6 +138,7 @@ Indicates that names are unsigned variables/arrays.
 
 This is the default behavior of variables/arrays in CVBasic.
 
+### `CONST` statement
 ```basic
 CONST [name]=[constant expression]
 ```
@@ -157,6 +161,7 @@ cvbasic -DMYCONST=123 in.bas output.asm
 cvbasic -D#MYBIGCONST=12345 in.bas output.asm
 ```
   
+### `GOTO` statement
 ```basic
 GOTO label        
 ```
@@ -166,12 +171,14 @@ Go to label.
 It's erroneous to jump from inside a PROCEDURE to outside of the same
 PROCEDURE. 
 
+### `GOSUB` statement
 ```basic
 GOSUB label       
 ```
   
 Go to a subroutine located at label (must be a PROCEDURE).
-  
+
+### `PROCEDURE` statement  
 ```basic
 label: PROCEDURE
 [code for subroutine]
@@ -184,12 +191,15 @@ It's important that PROCEDURE is on the same line as the label.
 
 END implies an automatic RETURN.
 
+### `RETURN` statement  
 ```basic
 RETURN            
 ```
   
 Return from subroutine (PROCEDURE). Also can be used for an early return from a
 PROCEDURE.
+
+### `FOR` statement  
 
 ```basic
 FOR A=start TO end [STEP increment]
@@ -223,6 +233,8 @@ Notice that you can only use regular variables for the loop variable, not
 array variables. There is a small quirk if you're using an 8-bit variable
 and the TO expression is pretty complex and reaches 0 or 255, the loop can
 be infinite.
+
+### `WHILE` statement  
      
 ```basic
 WHILE expr:[statement]:WEND
@@ -236,6 +248,8 @@ WEND
 
 Looping statement that keeps looping as long as the expression evaluates
 to non-zero.
+
+### `DO` statement  
      
 ```basic
 DO WHILE expr:[statement]:LOOP
@@ -279,6 +293,8 @@ LOOP UNTIL expr
 Looping statements that keep looping WHILE expression evaluates to
 non-zero, or UNTIL expression evaluates to non-zero.
 
+### `EXIT` statement  
+
 ```basic
 EXIT FOR
 ```
@@ -295,7 +311,9 @@ Exits current WHILE loop. It jumps directly to the line that follows WEND.
 EXIT DO
 ```
      
-     Exits current DO loop. It jumps directly to the line that follows LOOP.
+Exits current DO loop. It jumps directly to the line that follows LOOP.
+
+### `IF` statement  
 
 ```basic
 IF expr GOTO [label]
