@@ -855,12 +855,14 @@ tricks, for example, putting black sprites for masking sprites in
 borders, overlapping sprites in different depths, or using the
 SPRITE 0,$d0,0,0,0 trick.
 
+### `OUT` statement
 ```basic
 OUT port,data
 ```
 
 It outputs "data" in the hardware port "port". Not available in 6502 targets.
 
+### `CLS` statement
 ```basic
 CLS
 ```
@@ -868,6 +870,8 @@ CLS
 Clears the screen. The screen buffer is filled with the value 32 (equivalent to ASCII space character).
 
 Also, it resets the internal cursor position to the top-left corner of the screen.
+
+### `PRINT` statement
 
 ```basic
 PRINT [AT [expr]][,]["string"]
@@ -922,6 +926,8 @@ Example:
 PRINT CHR$(65)
 ```
 
+### `BORDER` statement
+
 ```basic
 BORDER color
 ```
@@ -937,11 +943,14 @@ The flags argument is available on Sega Master System.
 - bit 1 = Horizontal scrolling disabled on rows 0-1.
 - bit 2 = Vertical scrolling disabled on columns 24-31.
 
+### `SCROLL` statement
 ```basic
 SCROLL x, y
 ```
 
 Sets the pixel scrolling for Sega Master System background.
+
+### `PALETTE` statement
 
 ```basic
 PALETTE register, color
@@ -964,6 +973,8 @@ for sprites. The tiles can request to use the sprite colors.
 
 Alternatively, you can load a full 32 entries palette using PALETTE LOAD.
 The array should be specified with DATA BYTE.
+
+### `MODE` statement
 
 ```basic
 MODE 0
@@ -997,7 +1008,7 @@ preloaded font for the screen, you should load individually the
 graphics needed at any time.
 
 ```basic
-  MODE 2
+MODE 2
 ```
 
 This video is pretty similar to MODE 0, except it is faster for defining
@@ -1007,7 +1018,7 @@ characters is limited to a foreground/background color for each 8 characters.
 VRAM addresses $2000-$201f contain the color for the characters group.
 
 ```basic
-  MODE 4
+MODE 4
 ```
 
 It is only available on Sega Master System, and it is the only mode supported
@@ -1015,6 +1026,8 @@ in this console. VRAM $0000-$1fff are setup as background bitmaps, $2000-$37ff
 for sprites bitmaps, $3800-$3dff for the background patterns, and $3f00-$3fff
 for the sprites attributes. The unused portion $3e00-$3eff and $3f40-$3f7f 
 can be used for extra sprites (sprite numbers 120-123 and 125)
+
+### `SCREEN` statement
 
 ```basic
 SCREEN DISABLE
@@ -1080,6 +1093,8 @@ the second byte specifies how it is used:
 - bit 3 - Uses sprite palette if set.
 - bit 4 - The tile will be drawn on top of sprites.
 
+### `BITMAP` statement
+
 ```basic
 BITMAP "00000000"
 BITMAP "00001111"
@@ -1106,6 +1121,8 @@ For the Sega Master System, the sprites are composed by 8x16 pixels. If you
 use a 16x16 bitmap, it is automatically divided into 2 sprites of 8x16 pixels.
 The colors for each pixel are specified by using hexadecimal digits 1 to 9,
 and A to F.
+
+### `PLAY` statement
 
 ```basic
 PLAY SIMPLE
@@ -1161,6 +1178,8 @@ CVBasic will include automatically extra code for the music player.
 
 Music must be in this format: (each MUSIC statement can contain up to 4
 arguments)
+
+### `MUSIC` statement
  
  ```basic  
 label:  DATA BYTE 8         ' Ticks per note (there are 50 ticks per second)
@@ -1222,6 +1241,8 @@ PLAY OFF
 ```
   
 Stops music, if music is currently playing.
+
+### `DEF FN` statement
     
 ```basic
 DEF FN func = RANDOM % 10
@@ -1254,6 +1275,8 @@ Please note that although it's possible to reuse internal function names,
 when called the internal functions have priority over DEF FN (DEF FN is
 ignored)
 
+### `INCLUDE` statement
+
 ```basic
 INCLUDE "filename.bas"
 ```
@@ -1267,11 +1290,14 @@ in the included file.
 
 This is very useful for separating graphics and screen files.
 
+### `VDP` statement
 ```basic
 VDP(reg) = expr
 ```
 
 Sets the VDP register to the expression value.
+
+### `CALL` statement
 
 ```basic
 CALL NAME       
@@ -1290,6 +1316,8 @@ CALL NAME(expr,expr)
 Calls assembly function NAME with one argument in HL (or Y,A for 6502)
 (Up to five arguments in Z80. HL, DE, BC, IX and IY).
 
+### `ASM` statement
+
 ```basic
 ASM code
 ```
@@ -1301,6 +1329,8 @@ to include assembly code modules, like this:
 ```basic
 ASM INCLUDE "yourfile.asm"
 ```
+
+### `BANK` statement
 
 ```basic
   BANK ROM 128
