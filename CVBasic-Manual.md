@@ -562,174 +562,174 @@ DEFINE CHAR char_num,total,VARPTR array(expr)
 ```
 
 ```basic
-  DEFINE CHAR PLETTER char_num,total,label
+DEFINE CHAR PLETTER char_num,total,label
 ```
 
-     Loads graphics into VRAM.
+Loads graphics into VRAM.
 
-     "char_num" valid values are between 0 and 255.
+"char_num" valid values are between 0 and 255.
 
-     "total" valid values are between 1 and 256.
+"total" valid values are between 1 and 256.
 
-     It replaces the definitions for "char_num", "total" means the total number
-     of characters to load, and "label" should point to a label containing
-     BITMAP statements or DATA BYTE statements.
+It replaces the definitions for "char_num", "total" means the total number
+of characters to load, and "label" should point to a label containing
+BITMAP statements or DATA BYTE statements.
 
-     Each character is an 8x8 pixel bitmap (represented as 8 BITMAP statements or
-     8 constants in a DATA BYTE statement). For Sega Master System, this is 32
-     constants in a DATA BYTE statement because the character definition includes
-     color.
+Each character is an 8x8 pixel bitmap (represented as 8 BITMAP statements or
+8 constants in a DATA BYTE statement). For Sega Master System, this is 32
+constants in a DATA BYTE statement because the character definition includes
+color.
 
-     Internally, CVBasic will replicate the data along the 3 display areas so
-     the defined characters will appear on the whole screen when required.
+Internally, CVBasic will replicate the data along the 3 display areas so
+the defined characters will appear on the whole screen when required.
 
-     The VARPTR expression allows character definition from an offset inside an
-     array so you can do animation easily.
+The VARPTR expression allows character definition from an offset inside an
+array so you can do animation easily.
 
-     Use the optional argument PLETTER to indicate that the data is compressed
-     with the Pletter compressor (TMSColor does the compression if you give the
-     option -z)
-
-```basic
-  DEFINE COLOR char_num,total,label
-```
+Use the optional argument PLETTER to indicate that the data is compressed
+with the Pletter compressor (TMSColor does the compression if you give the
+option -z)
 
 ```basic
-  DEFINE COLOR char_num,total,VARPTR array(expr)
+DEFINE COLOR char_num,total,label
 ```
 
 ```basic
-  DEFINE COLOR PLETTER char_num,total,label
-```
-
-     Loads color into VRAM. This sentence isn't used on Sega Master System.
-
-     "char_num" valid values are between 0 and 255.
-
-     "total" valid values are between 1 and 256.
-
-     It replaces the colors for "char_num", "total" means the total number
-     of characters to load, and "label" should point to a label containing
-     DATA BYTE statements.
-
-     The color format is the standard one of the TMS9118 Video Display processor.
-     Each character is composed of 8 rows, and each row can have a foreground
-     color (upper nibble), and a background color (lower nibble).
-
-     Internally, CVBasic will replicate the data along the 3 display areas so
-     the defined characters will appear on the whole screen when required.
-
-     The VARPTR expression allows color definition from an offset inside an
-     array so you can do animation easily.
-
-     Use the optional argument PLETTER to indicate that the data is compressed
-     with the Pletter compressor (TMSColor does the compression if you give the
-     option -z)
-
-```basic
-  DEFINE SPRITE sprite_num,total,label
+DEFINE COLOR char_num,total,VARPTR array(expr)
 ```
 
 ```basic
-  DEFINE SPRITE sprite_num,total,VARPTR array(expr)
+DEFINE COLOR PLETTER char_num,total,label
+```
+
+Loads color into VRAM. This sentence isn't used on Sega Master System.
+
+"char_num" valid values are between 0 and 255.
+
+"total" valid values are between 1 and 256.
+
+It replaces the colors for "char_num", "total" means the total number
+of characters to load, and "label" should point to a label containing
+DATA BYTE statements.
+
+The color format is the standard one of the TMS9118 Video Display processor.
+Each character is composed of 8 rows, and each row can have a foreground
+color (upper nibble), and a background color (lower nibble).
+
+Internally, CVBasic will replicate the data along the 3 display areas so
+the defined characters will appear on the whole screen when required.
+
+The VARPTR expression allows color definition from an offset inside an
+array so you can do animation easily.
+
+Use the optional argument PLETTER to indicate that the data is compressed
+with the Pletter compressor (TMSColor does the compression if you give the
+option -z)
+
+```basic
+DEFINE SPRITE sprite_num,total,label
 ```
 
 ```basic
-  DEFINE SPRITE PLETTER sprite_num,total,label
-```
-
-     Loads sprites into VRAM
-
-     "sprite_num" valid values are between 0 and 63 (127 for Sega Master System)
-
-     "total" valid values are between 1 and 64 (128 for Sega Master System)
-
-     It replaces the definitions for "sprite_num", "total" means the total number
-     of sprites to load, and "label" should point to a label containing
-     BITMAP or DATA BYTE statements with the sprite or sprites representation.
-
-     Each sprite is 16x16 pixels (8x16 pixels for Sega Master System)
-
-     The VARPTR expression allows sprite definition from an offset inside an
-     array so you can do animation easily.
-
-     Use the optional argument PLETTER to indicate that the data is compressed
-     with the Pletter compressor (TMSColor does the compression if you give the
-     option -z)
-
-```basic
-  DEFINE VRAM address,length,label
+DEFINE SPRITE sprite_num,total,VARPTR array(expr)
 ```
 
 ```basic
-  DEFINE VRAM address,length,VARPTR array(expr)
+DEFINE SPRITE PLETTER sprite_num,total,label
+```
+
+Loads sprites into VRAM
+
+"sprite_num" valid values are between 0 and 63 (127 for Sega Master System)
+
+"total" valid values are between 1 and 64 (128 for Sega Master System)
+
+It replaces the definitions for "sprite_num", "total" means the total number
+of sprites to load, and "label" should point to a label containing
+BITMAP or DATA BYTE statements with the sprite or sprites representation.
+
+Each sprite is 16x16 pixels (8x16 pixels for Sega Master System)
+
+The VARPTR expression allows sprite definition from an offset inside an
+array so you can do animation easily.
+
+Use the optional argument PLETTER to indicate that the data is compressed
+with the Pletter compressor (TMSColor does the compression if you give the
+option -z)
+
+```basic
+DEFINE VRAM address,length,label
 ```
 
 ```basic
-  DEFINE VRAM PLETTER address,length,label
-```
-
-     Copies data from "label" into VRAM address "address".
-     The total of bytes is defined by "length".
-
-     The VARPTR expression allows choosing the origin from an offset inside an
-     array so you can do animation easily.
-
-     Use the optional argument PLETTER to indicate that the data is compressed
-     with the Pletter compressor (TMSColor does the compression if you give the
-     option -z)
-
-```basic
-  DEFINE VRAM READ address,length,label
+DEFINE VRAM address,length,VARPTR array(expr)
 ```
 
 ```basic
-  DEFINE VRAM READ address,length,VARPTR array(expr)
+DEFINE VRAM PLETTER address,length,label
 ```
 
-     Copies data from VRAM address "address" into "label".
-     The total of bytes is defined by "length".
+Copies data from "label" into VRAM address "address".
+The total of bytes is defined by "length".
 
-     The VARPTR expression allows choosing the origin from an offset inside an
-     array.
+The VARPTR expression allows choosing the origin from an offset inside an
+array so you can do animation easily.
 
-```basic
-  SOUND 0,[value 10 bits],[vol 0-15]
-```
-
-```basic
-  SOUND 1,[value 10 bits],[vol 0-15]
-```
+Use the optional argument PLETTER to indicate that the data is compressed
+with the Pletter compressor (TMSColor does the compression if you give the
+option -z)
 
 ```basic
-  SOUND 2,[value 10 bits],[vol 0-15]
+DEFINE VRAM READ address,length,label
 ```
 
 ```basic
-  SOUND 3,[control 4 bits],[vol 0-15]
+DEFINE VRAM READ address,length,VARPTR array(expr)
 ```
 
-     Allows to generate tones on the SN76489 sound processor. Volume values
-     are 0 for no sound and 15 for the highest sound.
+Copies data from VRAM address "address" into "label".
+The total of bytes is defined by "length".
+
+The VARPTR expression allows choosing the origin from an offset inside an
+array.
+
+```basic
+SOUND 0,[value 10 bits],[vol 0-15]
+```
+
+```basic
+SOUND 1,[value 10 bits],[vol 0-15]
+```
+
+```basic
+SOUND 2,[value 10 bits],[vol 0-15]
+```
+
+```basic
+SOUND 3,[control 4 bits],[vol 0-15]
+```
+
+Allows to generate tones on the SN76489 sound processor. Volume values
+are 0 for no sound and 15 for the highest sound.
 
 
-     The desired frequency value can be calculated this way:
-   
-         value = 3579545 / 32 / frequency
+The desired frequency value can be calculated this way:
 
-     Only a constant can be used as the first parameter of SOUND.
+ value = 3579545 / 32 / frequency
 
-     The SN76489 allows four independent tones to be played at the same time.
+Only a constant can be used as the first parameter of SOUND.
 
-     The first three channels are pure tones, and the fourth channel can be
-     white noise (4<= control <= 7) or a tone with a special shape
-     (0<= control <= 3)
+The SN76489 allows four independent tones to be played at the same time.
 
-     The frequency for the fourth channel is fixed (control is 0,1,2,4,5,6)
-     or related to the frequency of the third channel (control is 3,7)
+The first three channels are pure tones, and the fourth channel can be
+white noise (4<= control <= 7) or a tone with a special shape
+(0<= control <= 3)
 
-     If you use the music player, the SOUND capabilities are affected. Refer
-     to the PLAY statement later for further information.
+The frequency for the fourth channel is fixed (control is 0,1,2,4,5,6)
+or related to the frequency of the third channel (control is 3,7)
+
+If you use the music player, the SOUND capabilities are affected. Refer
+to the PLAY statement later for further information.
 
 ```basic
   SOUND 5,[VALUE 12 bits],[VOL 0-15]       Channel A
@@ -739,515 +739,518 @@ DEFINE CHAR char_num,total,VARPTR array(expr)
   SOUND 9,[NOISE 5 bits],[MIX]      Noise and mix register ($b8 value by default)
 ```
 
-     Allows to generate tones on the AY-3-8910 sound processor (MSX). Volume
-     values are 0 for no sound and 15 for the highest sound.
+Allows to generate tones on the AY-3-8910 sound processor (MSX). Volume
+values are 0 for no sound and 15 for the highest sound.
 
+For channels A, B and C, if you use volume 16 the PSG will use the
+volume envelope (see SOUND 8)
 
-     For channels A, B and C, if you use volume 16 the PSG will use the
-     volume envelope (see SOUND 8)
-    
-     If you use the music player, the SOUND capabilities are affected. Refer
-     to the PLAY statement later for further information.
+If you use the music player, the SOUND capabilities are affected. Refer
+to the PLAY statement later for further information.
 
-     NOTE: USE ONLY VALUES $80-$BF FOR MIX BECAUSE ANY VALUE OUTSIDE THIS
-           CAN BURN YOUR MSX HARDWARE.
+NOTE: USE ONLY VALUES $80-$BF FOR MIX BECAUSE ANY VALUE OUTSIDE THIS
+CAN BURN YOUR MSX HARDWARE.
 
 ```basic
-  SPRITE index,y,x,f,c
+SPRITE index,y,x,f,c
 ```
 
 ```basic
-  SPRITE index,y,x,f
+SPRITE index,y,x,f
 ```
 
-     The first parameter indicates the number of the sprite (0-31).
+The first parameter indicates the number of the sprite (0-31).
 
-     Y contains the Y-coordinate for the top row of the sprite.
-     The final result is one pixel below the expected pixel row, so you
-     must subtract one.
+Y contains the Y-coordinate for the top row of the sprite.
+The final result is one pixel below the expected pixel row, so you
+must subtract one.
 
-     X contains the X-coordinate for the sprite (0-255)
+X contains the X-coordinate for the sprite (0-255)
 
-     F contains the sprite frame. You must multiply the desired sprite
-     definition (0-63) by 4 to show the right sprite. For Sega Master
-     System the sprite frame is based on 8x8 blocks, so you need to use
-     multiplies of 2 for each 8x16 sprite (0-254)
+F contains the sprite frame. You must multiply the desired sprite
+definition (0-63) by 4 to show the right sprite. For Sega Master
+System the sprite frame is based on 8x8 blocks, so you need to use
+multiplies of 2 for each 8x16 sprite (0-254)
 
-     C contains the color for the sprite (0-15). Alternatively, you can
-     add the flag $80 (128 decimal) to displace the sprite by 32 pixels
-     to the left. Allowing it to blend inside the screen from the left.
+C contains the color for the sprite (0-15). Alternatively, you can
+add the flag $80 (128 decimal) to displace the sprite by 32 pixels
+to the left. Allowing it to blend inside the screen from the left.
 
-     The fourth argument (color) isn't used on Sega Master System, and
-     it will generate an error from CVBasic if present.
+The fourth argument (color) isn't used on Sega Master System, and
+it will generate an error from CVBasic if present.
 
-     Sprites are updated on the vertical retrace.
+Sprites are updated on the vertical retrace.
 
-     The Y-coordinate visible range for sprites is 240 to 255, and 0
-     to 190. 240-254 allows the sprite to enter smoothly from the top,
-     255 is the top pixel row of the screen, and 0-190 is the whole
-     vertical range of the screen (190 is the bottom pixel row of
-     the screen). Values 191-239 make the sprite invisible.
+The Y-coordinate visible range for sprites is 240 to 255, and 0
+to 190. 240-254 allows the sprite to enter smoothly from the top,
+255 is the top pixel row of the screen, and 0-190 is the whole
+vertical range of the screen (190 is the bottom pixel row of
+the screen). Values 191-239 make the sprite invisible.
 
-     Additionally, the value 208 for the Y-coordinate disables sprite
-     processing starting on that very sprite. For example,
-     SPRITE 0,$d0,0,0,0 forces sprites 1-31 to disappear even if active.
+Additionally, the value 208 for the Y-coordinate disables sprite
+processing starting on that very sprite. For example,
+SPRITE 0,$d0,0,0,0 forces sprites 1-31 to disappear even if active.
 
 
 ```basic
-  SPRITE FLICKER ON
+SPRITE FLICKER ON
 ```
 
 ```basic
-  SPRITE FLICKER OFF
+SPRITE FLICKER OFF
 ```
 
-     Turns sprite flicker on and off. By default, CVBasic will start with
-     SPRITE FLICKER ON, this enables a code snippet that cycles sprites on
-     the screen to circumvent the VDP limitation of 4 sprites in a row.
+Turns sprite flicker on and off. By default, CVBasic will start with
+SPRITE FLICKER ON, this enables a code snippet that cycles sprites on
+the screen to circumvent the VDP limitation of 4 sprites in a row.
 
-     If you turn it off, you can use the VDP limitation to make certain
-     tricks, for example, putting black sprites for masking sprites in
-     borders, overlapping sprites in different depths, or using the
-     SPRITE 0,$d0,0,0,0 trick.
+If you turn it off, you can use the VDP limitation to make certain
+tricks, for example, putting black sprites for masking sprites in
+borders, overlapping sprites in different depths, or using the
+SPRITE 0,$d0,0,0,0 trick.
 
 ```basic
-  OUT port,data
+OUT port,data
 ```
 
-     It outputs "data" in the hardware port "port". Not available in 6502 targets.
+It outputs "data" in the hardware port "port". Not available in 6502 targets.
 
 ```basic
-  CLS
+CLS
 ```
 
-     Clears the screen. The screen buffer is filled with the value 32 (equivalent to ASCII space character).
+Clears the screen. The screen buffer is filled with the value 32 (equivalent to ASCII space character).
 
-     Also, it resets the internal cursor position to the top-left corner of the screen.
+Also, it resets the internal cursor position to the top-left corner of the screen.
 
 ```basic
-  PRINT [AT [expr]][,]["string"]
+PRINT [AT [expr]][,]["string"]
 ```
 
-     Prints the given string at the current cursor coordinate (or
-     selected via the AT value 0 to 767).
+Prints the given string at the current cursor coordinate (or
+selected via the AT value 0 to 767).
 
-     The string is processed in ASCII, and CVBasic automatically
-     defines the ASCII charset to be available at the start. You can
-     redefine all the characters if required.
+The string is processed in ASCII, and CVBasic automatically
+defines the ASCII charset to be available at the start. You can
+redefine all the characters if required.
 
-     If you want to use a character beyond the printable ones, you
-     can use the inverted slash as an escape character (by example
-     "\128\129")
+If you want to use a character beyond the printable ones, you
+can use the inverted slash as an escape character (by example
+"\128\129")
 
-     If you want to use double quotes inside a string you can
-     escape it this way: \"
+If you want to use double quotes inside a string you can
+escape it this way: \"
 
-     Examples of positioning:
-
-```basic
-         PRINT AT 0,"A"    ' Upper-left corner
-         PRINT AT 31,"A"   ' Upper-right corner
-         PRINT AT 736,"A"  ' Bottom-left corner
-         PRINT AT 767,"A"  ' Bottom-right corner
-```
+Examples of positioning:
 
 ```basic
-  PRINT expr
-  PRINT <const>expr     ' Right-aligned with zeroes to 'const' size.
-  PRINT <.const>expr    ' Right-aligned with spaces to 'const' size.
-```
-
-     Displays expr as an ASCII number using characters between 48 and 57.
-
-     Example:
-
-```basic
-        PRINT AT 8,"Score:",<5>#score,"00"
+PRINT AT 0,"A"    ' Upper-left corner
+PRINT AT 31,"A"   ' Upper-right corner
+PRINT AT 736,"A"  ' Bottom-left corner
+PRINT AT 767,"A"  ' Bottom-right corner
 ```
 
 ```basic
-  PRINT CHR$(expr)
+PRINT expr
+PRINT <const>expr     ' Right-aligned with zeroes to 'const' size.
+PRINT <.const>expr    ' Right-aligned with spaces to 'const' size.
 ```
 
-     Displays expr as a character on the video screen.
+Displays expr as an ASCII number using characters between 48 and 57.
 
-     Example:
+Example:
+
+```basic
+PRINT AT 8,"Score:",<5>#score,"00"
+```
+
+```basic
+PRINT CHR$(expr)
+```
+
+Displays expr as a character on the video screen.
+
+Example:
 
  ```basic
-        PRINT CHR$(65)
+PRINT CHR$(65)
 ```
 
 ```basic
-  BORDER color
+BORDER color
 ```
 
 ```basic
-  BORDER color,flags
+BORDER color,flags
 ```
 
-     Select the border color. It can be a number from 0 to 15.
+Select the border color. It can be a number from 0 to 15.
 
-     The flags argument is available on Sega Master System.
-        bit 0 = Set column 0 to border color.
-        bit 1 = Horizontal scrolling disabled on rows 0-1.
-        bit 2 = Vertical scrolling disabled on columns 24-31.
+The flags argument is available on Sega Master System.
+- bit 0 = Set column 0 to border color.
+- bit 1 = Horizontal scrolling disabled on rows 0-1.
+- bit 2 = Vertical scrolling disabled on columns 24-31.
 
 ```basic
-  SCROLL x, y
+SCROLL x, y
 ```
 
-     Sets the pixel scrolling for Sega Master System background.
+Sets the pixel scrolling for Sega Master System background.
 
 ```basic
-  PALETTE register, color
-```
-
-```basic
-  PALETTE LOAD array_data_byte
+PALETTE register, color
 ```
 
 ```basic
-  PALETTE LOAD VARPTR array_data_byte(0)
+PALETTE LOAD array_data_byte
 ```
-
-     Sets a single palette register (0-31) to the color (0-63). Color bits are
-     specified in a single byte as 00BBGGRR (two bits each for red, green, and
-     blue).
-
-     The registers 0-15 are for background tiles, and the registers 16-31 are
-     for sprites. The tiles can request to use the sprite colors.
-
-     Alternatively, you can load a full 32 entries palette using PALETTE LOAD.
-     The array should be specified with DATA BYTE.
 
 ```basic
-  MODE 0
+PALETTE LOAD VARPTR array_data_byte(0)
 ```
 
-     Select the video mode 0. In this mode, the 32x24 screen grid can have one
-     of the 256 characters in each grid square.
+Sets a single palette register (0-31) to the color (0-63). Color bits are
+specified in a single byte as 00BBGGRR (two bits each for red, green, and
+blue).
 
-     Each 8x8 pixel character can have a bitmap. Each line of a character
-     can have two colors. For example, $f1 is a white foreground and black
-     background.
+The registers 0-15 are for background tiles, and the registers 16-31 are
+for sprites. The tiles can request to use the sprite colors.
 
-           0 - Transparent.     8 - Red.
-           1 - Black            9 - Light red.
-           2 - Green            a - Yellow. 
-           3 - Light green.     b - Pale yellow.
-           4 - Dark blue.       c - Dark green.
-           5 - Blue.            d - Purple.
-           6 - Dark red.        e - Gray.  
-           7 - Cyan.            f - White.
+Alternatively, you can load a full 32 entries palette using PALETTE LOAD.
+The array should be specified with DATA BYTE.
 
 ```basic
-  MODE 1
+MODE 0
 ```
 
-     Select the video mode 1. This is a high-resolution video mode where
-     you can address each pixel individually.
+ Select the video mode 0. In this mode, the 32x24 screen grid can have one
+ of the 256 characters in each grid square.
 
-     Useful for graphics artwork filling the screen. Notice there is no
-     preloaded font for the screen, you should load individually the
-     graphics needed at any time.
+ Each 8x8 pixel character can have a bitmap. Each line of a character
+ can have two colors. For example, $f1 is a white foreground and black
+ background.
+
+-	   0 - Transparent.     8 - Red.
+-	   1 - Black            9 - Light red.
+-	   2 - Green            a - Yellow. 
+-	   3 - Light green.     b - Pale yellow.
+-	   4 - Dark blue.       c - Dark green.
+-	   5 - Blue.            d - Purple.
+-	   6 - Dark red.        e - Gray.  
+-	   7 - Cyan.            f - White.
+
+```basic
+MODE 1
+```
+
+Select the video mode 1. This is a high-resolution video mode where
+you can address each pixel individually.
+
+Useful for graphics artwork filling the screen. Notice there is no
+preloaded font for the screen, you should load individually the
+graphics needed at any time.
 
 ```basic
   MODE 2
 ```
 
-     This video is pretty similar to MODE 0, except it is faster for defining
-     bitmaps for the characters. Also, there is a limitation where the color for
-     characters is limited to a foreground/background color for each 8 characters.
+This video is pretty similar to MODE 0, except it is faster for defining
+bitmaps for the characters. Also, there is a limitation where the color for
+characters is limited to a foreground/background color for each 8 characters.
 
-     VRAM addresses $2000-$201f contain the color for the characters group.
+VRAM addresses $2000-$201f contain the color for the characters group.
 
 ```basic
   MODE 4
 ```
 
-     It is only available on Sega Master System, and it is the only mode supported
-     in this console. VRAM $0000-$1fff are setup as background bitmaps, $2000-$37ff
-     for sprites bitmaps, $3800-$3dff for the background patterns, and $3f00-$3fff
-     for the sprites attributes. The unused portion $3e00-$3eff and $3f40-$3f7f 
-     can be used for extra sprites (sprite numbers 120-123 and 125)
+It is only available on Sega Master System, and it is the only mode supported
+in this console. VRAM $0000-$1fff are setup as background bitmaps, $2000-$37ff
+for sprites bitmaps, $3800-$3dff for the background patterns, and $3f00-$3fff
+for the sprites attributes. The unused portion $3e00-$3eff and $3f40-$3f7f 
+can be used for extra sprites (sprite numbers 120-123 and 125)
 
 ```basic
-  SCREEN DISABLE
+SCREEN DISABLE
 ```
 
-    Disables the video output. The current color of the border will fill the
-    screen (can be set up using the BORDER statement). The video can be enabled
-    again with SCREEN ENABLE or using a MODE statement.
+Disables the video output. The current color of the border will fill the
+screen (can be set up using the BORDER statement). The video can be enabled
+again with SCREEN ENABLE or using a MODE statement.
 
 ```basic
-  SCREEN ENABLE
+SCREEN ENABLE
 ```
 
-    Enables the video output (preserves the previous video mode set by MODE).
+Enables the video output (preserves the previous video mode set by MODE).
 
 ```basic
-  SCREEN label[,origin_offset,target_offset,cols,rows]
+SCREEN label[,origin_offset,target_offset,cols,rows]
 ```
 
 ```basic
-  SCREEN label[,origin_offset,target_offset,cols,rows,origin_width]
+SCREEN label[,origin_offset,target_offset,cols,rows,origin_width]
 ```
 
-    This statement is the fastest way to copy screen data to video. Using only
-    "SCREEN label” copies a full screen of 32x24 characters to video.
+This statement is the fastest way to copy screen data to video. Using only
+"SCREEN label” copies a full screen of 32x24 characters to video.
 
-    'label' points to a label inside your program containing the data for the
-    screen, similar to this:
+'label' points to a label inside your program containing the data for the
+screen, similar to this:
 
 ```basic
-      my_screen:
-         DATA BYTE "Top-left corner..." ' It continues...      
+my_screen:
+	DATA BYTE "Top-left corner..." ' It continues...      
 ```
 
-    origin_offset is the offset inside the origin data.
-    target_offset is the offset (0-767) inside the target video screen.
-    cols is the horizontal size (number of columns) of your copy.
-    rows is the vertical size (number of rows) of your copy.
-    origin_width is the origin data width, useful to copy a sub-portion of a
-                 big graphic screen, like a map, or when scrolling horizontally.
-                 If this parameter is not used, the default value is the same
-                 as "cols".
+- origin_offset is the offset inside the origin data.
+- target_offset is the offset (0-767) inside the target video screen.
+- cols is the horizontal size (number of columns) of your copy.
+- rows is the vertical size (number of rows) of your copy.
+- origin_width is the origin data width, useful to copy a sub-portion of a
+ big graphic screen, like a map, or when scrolling horizontally.
+ If this parameter is not used, the default value is the same
+ as "cols".
     
-    This can serve to move large elements in video or to display beautiful 
-    graphics screens.
-    
-    Label can be also a 8-bit array for dynamically drawn elements.
+This can serve to move large elements in video or to display beautiful 
+graphics screens.
+
+Label can be also a 8-bit array for dynamically drawn elements.
     
 ```basic
-        DIM tile(4)
-        
-        SCREEN tile,0,0,2,2
+DIM tile(4)
+
+SCREEN tile,0,0,2,2
 ```
 
-    For the Sega Master System the source offset, target offset, and width are
-    automatically multiplied by 2, because each character in the screen uses
-    two bytes in VRAM. The first byte referring to the tile number (0-255), and
-    the second byte specifies how it is used:
+For the Sega Master System the source offset, target offset, and width are
+automatically multiplied by 2, because each character in the screen uses
+two bytes in VRAM. The first byte referring to the tile number (0-255), and
+the second byte specifies how it is used:
 
-        bit 0 - Indicates to use tiles in the range 256-511
-        bit 1 - Horizontal flip if set.
-        bit 2 - Vertical flip if set.
-        bit 3 - Uses sprite palette if set.
-        bit 4 - The tile will be drawn on top of sprites.
-
-```basic
-  BITMAP "00000000"
-  BITMAP "00001111"
-  
-  BITMAP "________"
-  BITMAP "____XXXX"
-```
-  
-    Allows you to draw using binary.
-
-    For characters, you should use 8 BITMAP statements containing 8 pixels each
-    to form a graphic definition.
-
-    For sprites, you should use 16 BITMAP statements containing 16 pixels each.
-    
-    This is most useful when attaching a label and using it with DEFINE CHAR and
-    DEFINE SPRITE.
-    
-    Characters taken as zero include: "0" "_" " " "."
-
-    Every other character will be interpreted as one.
-
-    For the Sega Master System, the sprites are composed by 8x16 pixels. If you
-    use a 16x16 bitmap, it is automatically divided into 2 sprites of 8x16 pixels.
-    The colors for each pixel are specified by using hexadecimal digits 1 to 9,
-    and A to F.
+- bit 0 - Indicates to use tiles in the range 256-511
+- bit 1 - Horizontal flip if set.
+- bit 2 - Vertical flip if set.
+- bit 3 - Uses sprite palette if set.
+- bit 4 - The tile will be drawn on top of sprites.
 
 ```basic
-  PLAY SIMPLE
-  PLAY SIMPLE NO DRUMS
-  PLAY FULL
-  PLAY FULL NO DRUMS
+BITMAP "00000000"
+BITMAP "00001111"
+
+BITMAP "________"
+BITMAP "____XXXX"
 ```
   
-    Activates music player and selects the type of music played, SIMPLE only
-    uses two channels, allowing the programmer to use SOUND 2 for sound effects
-    (or SOUND 7 in MSX).
-    
-    FULL will use all three channels, so SOUND cannot be used in this context.
-    
-    The music player plays drums using the noise channel and the mix register.
-    You can deactivate this feature using the NO DRUMS syntax, for example, if
-    you want to generate explosion sounds with the noise channel, allowing you
-    to use SOUND 3 (or SOUND 9 in MSX).
+Allows you to draw using binary.
 
-    Notice that the music player will update the sound channels on every video
-    frame.
+For characters, you should use 8 BITMAP statements containing 8 pixels each
+to form a graphic definition.
+
+For sprites, you should use 16 BITMAP statements containing 16 pixels each.
+
+This is most useful when attaching a label and using it with DEFINE CHAR and
+DEFINE SPRITE.
+
+Characters taken as zero include: "0" "_" " " "."
+
+Every other character will be interpreted as one.
+
+For the Sega Master System, the sprites are composed by 8x16 pixels. If you
+use a 16x16 bitmap, it is automatically divided into 2 sprites of 8x16 pixels.
+The colors for each pixel are specified by using hexadecimal digits 1 to 9,
+and A to F.
 
 ```basic
-  PLAY NONE
+PLAY SIMPLE
+PLAY SIMPLE NO DRUMS
+PLAY FULL
+PLAY FULL NO DRUMS
 ```
   
-    Deactivate the music player. Following this the programmer should turn off all
-    the sound channels, using this code for Colecovision or SG1000:
-    
-```basic
-      SOUND 0,,0
-      SOUND 1,,0
-      SOUND 2,,0
-      SOUND 3,,0
-```
+Activates music player and selects the type of music played, SIMPLE only
+uses two channels, allowing the programmer to use SOUND 2 for sound effects
+(or SOUND 7 in MSX).
 
-    For MSX you need to do this:
+FULL will use all three channels, so SOUND cannot be used in this context.
 
-```basic
-      SOUND 5,,0
-      SOUND 6,,0
-      SOUND 7,,0
-      SOUND 9,,$38
-```
+The music player plays drums using the noise channel and the mix register.
+You can deactivate this feature using the NO DRUMS syntax, for example, if
+you want to generate explosion sounds with the noise channel, allowing you
+to use SOUND 3 (or SOUND 9 in MSX).
+
+Notice that the music player will update the sound channels on every video
+frame.
 
 ```basic
-  PLAY label
+PLAY NONE
 ```
   
-    Plays the music pointed by 'label'.
+Deactivate the music player. Following this the programmer should turn off all
+the sound channels, using this code for Colecovision or SG1000:
     
-    CVBasic will include automatically extra code for the music player.
-    
-    Music must be in this format: (each MUSIC statement can contain up to 4
-    arguments)
+```basic
+SOUND 0,,0
+SOUND 1,,0
+SOUND 2,,0
+SOUND 3,,0
+```
+
+For MSX you need to do this:
+
+```basic
+SOUND 5,,0
+SOUND 6,,0
+SOUND 7,,0
+SOUND 9,,$38
+```
+
+```basic
+PLAY label
+```
+  
+Plays the music pointed by 'label'.
+
+CVBasic will include automatically extra code for the music player.
+
+Music must be in this format: (each MUSIC statement can contain up to 4
+arguments)
  
  ```basic  
-        label:  DATA BYTE 8         ' Ticks per note (there are 50 ticks per second)
-                MUSIC F4,A4#,C5
-                MUSIC S,S,S
-                MUSIC -,-,-
+label:  DATA BYTE 8         ' Ticks per note (there are 50 ticks per second)
+	MUSIC F4,A4#,C5
+	MUSIC S,S,S
+	MUSIC -,-,-
 
-                MUSIC REPEAT
-                MUSIC STOP
+	MUSIC REPEAT
+	MUSIC STOP
 
-                MUSIC C4,F4,- ' Note how C4 extends along 4 tempos and F4 only 2
-                MUSIC S,S,-
-                MUSIC S,-,-
-                MUSIC S,-,-
+	MUSIC C4,F4,- ' Note how C4 extends along 4 tempos and F4 only 2
+	MUSIC S,S,-
+	MUSIC S,-,-
+	MUSIC S,-,-
 ```
                 
-    Identifiers for notes: Note C, D, E, F, G, A, B followed by an octave (2-6), C7
-                           is also available.
+Identifiers for notes: 
 
-                           Optionally add the # sign for sharp.
+Note C, D, E, F, G, A, B followed by an octave (2-6), C7
+is also available.
 
-                           Optionally add W, X, Y or Z to specify the instrument.
-                           (W for piano, X for clarinet, Y for flute and Z for bass)
-                           
-                           Setting the instrument carries over in each channel for
-                           MUSIC statements played afterward if the instrument
-                           is not specified thereafter.
-                           
-                           Notice that the instrument waveforms can be altered
-                           by modifying the cvbasic_epilogue.asm file for your
-                           program.
+Optionally add the # sign for sharp.
 
-                           Notice the bass instrument reduces two octaves your
-                           current note, anything under octave 4 will be
-                           silent with Colecovision SN76489 (not applies to
-                           MSX AY-3-8910)
+Optionally add W, X, Y or Z to specify the instrument.
+(W for piano, X for clarinet, Y for flute and Z for bass)
 
-                           Also, the programmer can put S to sustain previous note,
-                           or can put - for silence.
-        
-                           The fourth argument for MUSIC allows simple drums:
+Setting the instrument carries over in each channel for
+MUSIC statements played afterward if the instrument
+is not specified thereafter.
 
-                             Valid values are:
-                                -  none
-                                M1 strong
-                                M2 tap
-                                M3 roll
+Notice that the instrument waveforms can be altered
+by modifying the cvbasic_epilogue.asm file for your
+program.
 
-    CVBasic will detect automatically PAL/NTSC Colecovision and will adjust 
-    music timing and frequencies accordingly.
+Notice the bass instrument reduces two octaves your
+current note, anything under octave 4 will be
+silent with Colecovision SN76489 (not applies to
+MSX AY-3-8910)
 
-    If you are using bank-switching you can play music from a different bank
-    (see BANK SELECT).
+Also, the programmer can put S to sustain previous note,
+or can put - for silence.
+
+The fourth argument for MUSIC allows simple drums:
+
+Valid values are:
+- -  none
+- M1 strong
+- M2 tap
+- M3 roll
+
+CVBasic will detect automatically PAL/NTSC Colecovision and will adjust 
+music timing and frequencies accordingly.
+
+If you are using bank-switching you can play music from a different bank
+(see BANK SELECT).
 
 ```basic
-  PLAY OFF
+PLAY OFF
 ```
   
-    Stops music, if music is currently playing.
+Stops music, if music is currently playing.
     
 ```basic
-  DEF FN func = RANDOM % 10
+DEF FN func = RANDOM % 10
 ```
 
 ```basic
-  DEF FN screen_off(row, col) = (row * 32 + col)
+DEF FN screen_off(row, col) = (row * 32 + col)
 ```
 
 ```basic
-  DEF FN resetsprite(number) = SPRITE number,$d1,0,0,0
+DEF FN resetsprite(number) = SPRITE number,$d1,0,0,0
 ```
 
-    Allows to define functions with any number of arguments.
-    
-    Notice that these are processed like macros: The arguments are replaced
-    as-is and the text of the function is inserted as-is after argument
-    replacement. (because of that are included the extra parenthesis in the
-    screen_off expression)
+Allows to define functions with any number of arguments.
 
-    For example, the two functions screen_off and resetsprite could be called as:
+Notice that these are processed like macros: The arguments are replaced
+as-is and the text of the function is inserted as-is after argument
+replacement. (because of that are included the extra parenthesis in the
+screen_off expression)
+
+For example, the two functions screen_off and resetsprite could be called as:
 
 ```basic    
-          A = func
-          PRINT AT screen_off(4,8),"HELLO!"
-          resetsprite(0)
+A = func
+PRINT AT screen_off(4,8),"HELLO!"
+resetsprite(0)
 ```
 
-    Please note that although it's possible to reuse internal function names,
-    when called the internal functions have priority over DEF FN (DEF FN is
-    ignored)
+Please note that although it's possible to reuse internal function names,
+when called the internal functions have priority over DEF FN (DEF FN is
+ignored)
 
 ```basic
-  INCLUDE "filename.bas"
+INCLUDE "filename.bas"
 ```
   
-    Includes the contents of another source file inside the current CVBasic
-    program. 
+Includes the contents of another source file inside the current CVBasic
+program. 
 
-    INCLUDE allows you to include external code anywhere in your program.
-    You could even have half of a procedure in the main file and the rest of it
-    in the included file.
+INCLUDE allows you to include external code anywhere in your program.
+You could even have half of a procedure in the main file and the rest of it
+in the included file.
 
-    This is very useful for separating graphics and screen files.
+This is very useful for separating graphics and screen files.
 
 ```basic
-  VDP(reg) = expr
+VDP(reg) = expr
 ```
 
-    Sets the VDP register to the expression value.
+Sets the VDP register to the expression value.
 
 ```basic
-  CALL NAME       
+CALL NAME       
 ```
    
-    Calls assembly function NAME without arguments. Note CVBasic will put the
-    NAME all in uppercase.
+Calls assembly function NAME without arguments. Note CVBasic will put the
+NAME all in uppercase.
 
 ```basic
-  CALL NAME(expr)  
+CALL NAME(expr)  
 ```
 ```basic
-  CALL NAME(expr,expr)  
+CALL NAME(expr,expr)  
 ```
 
-    Calls assembly function NAME with one argument in HL (or Y,A for 6502)
-    (Up to five arguments in Z80. HL, DE, BC, IX and IY).
+Calls assembly function NAME with one argument in HL (or Y,A for 6502)
+(Up to five arguments in Z80. HL, DE, BC, IX and IY).
 
+```basic
   ASM code
+```
   
-    Allows you to insert assembly code code directly into your source code.
-    The line content is copied directly to the output. It's also very useful
-    to include assembly code modules, like this:
+Allows you to insert assembly code code directly into your source code.
+The line content is copied directly to the output. It's also very useful
+to include assembly code modules, like this:
     
 ```basic
         ASM INCLUDE "yourfile.asm"
