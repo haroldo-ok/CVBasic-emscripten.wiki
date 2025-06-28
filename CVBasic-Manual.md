@@ -1,4 +1,4 @@
-#  CVBasic user's manual  
+# CVBasic user's manual  
 
                      by Oscar Toledo G.
               (c) Copyright 2024 Oscar Toledo G.
@@ -21,23 +21,23 @@ The current limitations are:
 
 Usage:
 
-```bash  
-  cvbasic in.bas output.asm
-  cvbasic --sg1000 in.bas output.asm
-  cvbasic --msx in.bas output.asm
-  cvbasic --msx -ram16 in.bas output.asm
-  cvbasic --sgm in.bas output.asm
-  cvbasic --svi in.bas output.asm
-  cvbasic --sord in.bas output.asm
-  cvbasic --memotech in.bas output.asm
-  cvbasic --memotech -cpm in.bas output.asm
-  cvbasic --creativision in.bas output.asm
-  cvbasic --pencil in.bas output.asm
-  cvbasic --einstein in.bas output.asm
-  cvbasic --pv2000 in.bas output.asm
-  cvbasic --ti994a in.bas output.a99
-  cvbasic --nabu in.bas output.asm
-  cvbasic --sms in.bas output.asm
+```console
+cvbasic in.bas output.asm
+cvbasic --sg1000 in.bas output.asm
+cvbasic --msx in.bas output.asm
+cvbasic --msx -ram16 in.bas output.asm
+cvbasic --sgm in.bas output.asm
+cvbasic --svi in.bas output.asm
+cvbasic --sord in.bas output.asm
+cvbasic --memotech in.bas output.asm
+cvbasic --memotech -cpm in.bas output.asm
+cvbasic --creativision in.bas output.asm
+cvbasic --pencil in.bas output.asm
+cvbasic --einstein in.bas output.asm
+cvbasic --pv2000 in.bas output.asm
+cvbasic --ti994a in.bas output.a99
+cvbasic --nabu in.bas output.asm
+cvbasic --sms in.bas output.asm
 ```
 
 The following modules are automatically included as the prologue and epilogue of your generated code and they set important variables and helper code:
@@ -47,8 +47,8 @@ The following modules are automatically included as the prologue and epilogue of
 
 Afterwards, you should assemble your program using the included Gasm80 assembler.
 
-```bash  
-  gasm80 output.asm -o output.rom
+```console
+gasm80 output.asm -o output.rom
 ```
 
 For Memotech you should use the .run extension or .com extension (if used -cpm option)
@@ -62,25 +62,25 @@ The NABU port requires the gasm output file to be named 000001.nabu and you shou
 And finally, you can test the generated output.rom file using CoolCV, blueMSX, openMSX, or a Flash cartridge for real hardware.
 
 
-##  Supporting the developer
+## Supporting the developer
 
 If you find CVBasic useful, please show your appreciation making a donation via Paypal ($9 USD suggested) to b-i+y-u+b-i (at) gmail.com
 
 If you find a bug, please report to same email and I'll try to look into it. Because lack of time I cannot guarantee it will be corrected.
 
 
-##  CVBasic language specification
+## CVBasic language specification
   
 Execution starts at the first line of the BASIC program.
 
 Syntax per line:
 ```basic
-  [label:] statement[:statement] [' comment]
+[label:] statement[:statement] [' comment]
 ``` 
 
 
 ```basic
-  MAIN:    PRINT "HELLO"  ' Prints hello
+MAIN:    PRINT "HELLO"  ' Prints hello
 ```
   
 Multiple statements are allowed, but these must be separated by colons.
@@ -96,9 +96,9 @@ A variable name starts with a letter or # and is followed by letters, numbers, o
 Variables and arrays (see DIM) can be 8-bit or 16-bit. Variables and arrays are 8-bit, if you want a 16-bit variable or array use # as the initial character of the variable's name.
 
 ```basic
-    x
-    y
-    #score
+x
+y
+#score
 ```
     
 Notice that if you use the # prefix you should use it everywhere in your program. Variables with the same name but without the # prefix are treated as different 8-bit variables.
@@ -108,451 +108,457 @@ All variables are initialized with the value 0 (zero) when they are created.
 The following statements are available:
 
 ```basic
-  REM comment      
-  ' comment
+REM comment      
+' comment
 ```
   
-     Everything between REM and the end of the line is treated by the compiler
-     as a comment.
+Everything between REM and the end of the line is treated by the compiler
+as a comment.
 
 ```basic
-  SIGNED name[,name]
+SIGNED name[,name]
 ```
   
-     Indicates that names are signed variables/arrays.
+Indicates that names are signed variables/arrays.
 
-     This allows to use of signed comparisons, division, and modulo. Notice this
-     adds extra code to extend sign on operations, and do signed comparisons.
+This allows to use of signed comparisons, division, and modulo. Notice this
+adds extra code to extend sign on operations, and do signed comparisons.
 
-     Typically you can develop your programs without using this keyword, but it's
-     available if you really need it.
+Typically you can develop your programs without using this keyword, but it's
+available if you really need it.
 
 ```basic
-  UNSIGNED name[,name]
+UNSIGNED name[,name]
 ```
   
-     Indicates that names are unsigned variables/arrays.
+Indicates that names are unsigned variables/arrays.
 
-     This is the default behavior of variables/arrays in CVBasic.
+This is the default behavior of variables/arrays in CVBasic.
 
 ```basic
-  CONST [name]=[constant expression]
+CONST [name]=[constant expression]
 ```
   
-     Assign a name to a constant expression. The compiler will replace all
-     instances of this name, in all expressions, with the number. These names
-     have priority over variable names.
+ Assign a name to a constant expression. The compiler will replace all
+ instances of this name, in all expressions, with the number. These names
+ have priority over variable names.
 
-     This is like a compiler directive, it doesn't generate code and it can
-     appear anywhere in the program but it will be treated as a constant from
-     the point of appearance onwards.
+ This is like a compiler directive, it doesn't generate code and it can
+ appear anywhere in the program but it will be treated as a constant from
+ the point of appearance onwards.
 
-     Constants that start with the # prefix are treated as 16-bit numbers, and
-     if this isn't present then the constant will be treated as an 8-bit number.
+ Constants that start with the # prefix are treated as 16-bit numbers, and
+ if this isn't present then the constant will be treated as an 8-bit number.
 
-     Constants can be passed-in to CVBasic via the command-line:
+ Constants can be passed-in to CVBasic via the command-line:
 
-```bash
-       cvbasic -DMYCONST=123 in.bas output.asm
-       cvbasic -D#MYBIGCONST=12345 in.bas output.asm
-```
-  
-```basic
-  GOTO label        
-```
-  
-     Go to label.
-
-     It's erroneous to jump from inside a PROCEDURE to outside of the same
-     PROCEDURE. 
-
-```basic
-  GOSUB label       
-```
-  
-     Go to a subroutine located at label (must be a PROCEDURE).
-  
-```basic
-  label: PROCEDURE
-  [code for subroutine]
-  END
-```
-  
-     Create a PROCEDURE callable by GOSUB.
-
-     It's important that PROCEDURE is on the same line as the label.
-
-     END implies an automatic RETURN.
-
-```basic
-  RETURN            
-```
-  
-     Return from subroutine (PROCEDURE). Also can be used for an early return from a
-     PROCEDURE.
-
-```basic
-  FOR A=start TO end [STEP increment]
-  NEXT     ' Also supported NEXT A
+```console
+cvbasic -DMYCONST=123 in.bas output.asm
+cvbasic -D#MYBIGCONST=12345 in.bas output.asm
 ```
   
 ```basic
-  FOR A=1 TO 5 ' Loop
-    [Variable A will contain 1,2,3,4,5]
-  NEXT A
+GOTO label        
+```
+  
+Go to label.
+
+It's erroneous to jump from inside a PROCEDURE to outside of the same
+PROCEDURE. 
+
+```basic
+GOSUB label       
+```
+  
+Go to a subroutine located at label (must be a PROCEDURE).
+  
+```basic
+label: PROCEDURE
+[code for subroutine]
+END
+```
+  
+Create a PROCEDURE callable by GOSUB.
+
+It's important that PROCEDURE is on the same line as the label.
+
+END implies an automatic RETURN.
+
+```basic
+RETURN            
+```
+  
+Return from subroutine (PROCEDURE). Also can be used for an early return from a
+PROCEDURE.
+
+```basic
+FOR A=start TO end [STEP increment]
+NEXT     ' Also supported NEXT A
 ```
   
 ```basic
-  FOR A=1 TO 5 STEP 2
-    [Variable A will contain 1, 3, 5]
-  NEXT A
+FOR A=1 TO 5 ' Loop
+	[Variable A will contain 1,2,3,4,5]
+NEXT A
 ```
   
 ```basic
-  FOR A=5 TO 1 STEP -2
-    [Variable A will contain 5, 3, 1]
-  NEXT A
+FOR A=1 TO 5 STEP 2
+	[Variable A will contain 1, 3, 5]
+NEXT A
+```
+  
+```basic
+FOR A=5 TO 1 STEP -2
+	[Variable A will contain 5, 3, 1]
+NEXT A
 ```  
-     Looping statement.
-     
-     The start, end, and step expressions can be complex expressions, instead of
-     only constants or variables.
 
-     Notice that you can only use regular variables for the loop variable, not
-     array variables. There is a small quirk if you're using an 8-bit variable
-     and the TO expression is pretty complex and reaches 0 or 255, the loop can
-     be infinite.
+Looping statement.
+
+The start, end, and step expressions can be complex expressions, instead of
+only constants or variables.
+
+Notice that you can only use regular variables for the loop variable, not
+array variables. There is a small quirk if you're using an 8-bit variable
+and the TO expression is pretty complex and reaches 0 or 255, the loop can
+be infinite.
      
 ```basic
-  WHILE expr:[statement]:WEND
-  WHILE expr
-  [statement]
-  WEND
-```
-     Looping statement that keeps looping as long as the expression evaluates
-     to non-zero.
-     
-```basic
-  DO WHILE expr:[statement]:LOOP
-```
-```basic
-  DO WHILE expr
-    [statement]
-  LOOP
+WHILE expr:[statement]:WEND
 ```
 
 ```basic
-  DO UNTIL expr:[statement]:LOOP
+WHILE expr
+	[statement]
+WEND
+```
+
+Looping statement that keeps looping as long as the expression evaluates
+to non-zero.
+     
+```basic
+DO WHILE expr:[statement]:LOOP
+```
+```basic
+DO WHILE expr
+	[statement]
+LOOP
 ```
 
 ```basic
-  DO UNTIL expr
-    [statement]
-  LOOP
+DO UNTIL expr:[statement]:LOOP
+```
+
+```basic
+DO UNTIL expr
+	[statement]
+LOOP
 ```
   
 ```basic
-  DO:[statement]:LOOP WHILE expr
+DO:[statement]:LOOP WHILE expr
 ```
 
 ```basic
-  DO
-    [statement]
-  LOOP WHILE expr
+DO
+	[statement]
+LOOP WHILE expr
 ```
 
 ```basic  
-  DO:[statement]:LOOP UNTIL expr
+DO:[statement]:LOOP UNTIL expr
 ```
 
 ```basic
-  DO
-    [statement]
-  LOOP UNTIL expr
+DO
+	[statement]
+LOOP UNTIL expr
 ```
   
-     Looping statements that keep looping WHILE expression evaluates to
-     non-zero, or UNTIL expression evaluates to non-zero.
+Looping statements that keep looping WHILE expression evaluates to
+non-zero, or UNTIL expression evaluates to non-zero.
 
 ```basic
-  EXIT FOR
+EXIT FOR
 ```
     
-     Exits current FOR loop. It jumps directly to the line that follows NEXT.
+Exits current FOR loop. It jumps directly to the line that follows NEXT.
 
 ```basic
-  EXIT WHILE
+EXIT WHILE
 ```
   
-     Exits current WHILE loop. It jumps directly to the line that follows WEND.
+Exits current WHILE loop. It jumps directly to the line that follows WEND.
      
 ```basic
-  EXIT DO
+EXIT DO
 ```
      
      Exits current DO loop. It jumps directly to the line that follows LOOP.
 
 ```basic
-  IF expr GOTO [label]
+IF expr GOTO [label]
 ```
 
 ```basic
-  IF expr THEN [statement]
+IF expr THEN [statement]
 ```
 
 ```basic
-  IF expr THEN [statement] ELSE [statement]
+IF expr THEN [statement] ELSE [statement]
 ```
 
 ```basic
-  IF expr THEN
-    [statement]
-  END IF
-```
-  
-```basic
-  IF expr THEN
-    [statement]
-  ELSE
-    [statement]
-  END IF
+IF expr THEN
+	[statement]
+END IF
 ```
   
 ```basic
-  IF expr THEN
-    [statement]
-  ELSEIF expr THEN
-    [statement]
-  END IF
-```
-
-```basic
-  IF expr THEN
-    [statement]
-  ELSEIF expr THEN
-    [statement]
-  ELSE
-    [statement]
-  END IF
-```
-
-     Decision statement. The first statement is taken if the expression result
-     is non-zero.
-
-
-```basic
-  ON expr GOTO [label],[label],[label]
-```
-
-```basic
-  ON expr GOTO [label],,[label]
-```
-
-```basic
-  ON expr GOTO ,,[label]
-```
-
-```basic
-  ON expr GOSUB [label],[label],[label]
-```
-
-```basic
-  ON expr GOSUB [label],,[label]
-```basic
-  ON expr GOSUB ,,[label]
-```
-
-```basic
-  ON expr FAST GOTO
-```
-
-```basic
-  ON expr FAST GOSUB
-```
-     Decision statement
-
-     The expression is evaluated and if the result is zero, the first label
-     is taken, if the result is one, the second label is taken, and
-     successively up to any number of labels.
-
-     If GOSUB is used then you must make sure that each label is linked to
-     a PROCEDURE.
-
-     If an option has no label or if the expression exceeds the number of
-     labels, the execution flow continues with the following statement
-     after ON.
-
-     This statement can be made faster in execution using the FAST modifier,
-     it will avoid checking boundaries, but if your list of labels doesn't cover
-     the full expression range then your PROGRAM WILL CRASH.
-
-```basic
-  SELECT CASE expr
-     CASE 1
-       [statement]
-     CASE 2 TO 4
-       [statement]
-     CASE ELSE
-       [statement]
-  END SELECT
-```
-
-     It evaluates the expression, and selects the statements to execute from the
-     CASE statements. CASE ELSE should be the last statement if it is required to
-     handle non-specified values. You can exit using EXIT SELECT.
-
-```basic
-  ON FRAME GOSUB label
+IF expr THEN
+	[statement]
+ELSE
+	[statement]
+END IF
 ```
   
-     On each video frame interrupt, the CVBasic core will call the indicated
-     PROCEDURE.
-
-     This doesn't generate any code and should only appear once in your program.
-     Also, it’s important to keep in mind this procedure could be called even
-     before your initialization routines are executed.
-
-     The only valid assumption is that every single variable is zero after
-     booting. It's your responsibility that the code doesn't take too long to
-     execute, otherwise video frame interrupts will accumulate, and your memory
-     stack will overflow.
-
-     If you are using bank-switching the procedure should be located in bank 0
-     (this is after BANK ROM and before any BANK number statement).
+```basic
+IF expr THEN
+	[statement]
+ELSEIF expr THEN
+	[statement]
+END IF
+```
 
 ```basic
-  POKE address,data
+IF expr THEN
+	[statement]
+ELSEIF expr THEN
+	[statement]
+ELSE
+	[statement]
+END IF
+```
+
+Decision statement. The first statement is taken if the expression result
+is non-zero.
+
+```basic
+ON expr GOTO [label],[label],[label]
+```
+
+```basic
+ON expr GOTO [label],,[label]
+```
+
+```basic
+ON expr GOTO ,,[label]
+```
+
+```basic
+ON expr GOSUB [label],[label],[label]
+```
+
+```basic
+ON expr GOSUB [label],,[label]
+```
+
+```basic
+ON expr GOSUB ,,[label]
+```
+
+```basic
+ON expr FAST GOTO
+```
+
+```basic
+ON expr FAST GOSUB
+```
+
+Decision statement
+
+The expression is evaluated and if the result is zero, the first label
+is taken, if the result is one, the second label is taken, and
+successively up to any number of labels.
+
+If GOSUB is used then you must make sure that each label is linked to
+a PROCEDURE.
+
+If an option has no label or if the expression exceeds the number of
+labels, the execution flow continues with the following statement
+after ON.
+
+This statement can be made faster in execution using the FAST modifier,
+it will avoid checking boundaries, but if your list of labels doesn't cover
+the full expression range then your PROGRAM WILL CRASH.
+
+```basic
+SELECT CASE expr
+	CASE 1
+		[statement]
+	CASE 2 TO 4
+		[statement]
+	CASE ELSE
+		[statement]
+END SELECT
+```
+
+It evaluates the expression, and selects the statements to execute from the
+CASE statements. CASE ELSE should be the last statement if it is required to
+handle non-specified values. You can exit using EXIT SELECT.
+
+```basic
+ON FRAME GOSUB label
 ```
   
-     Poke memory with data.
+On each video frame interrupt, the CVBasic core will call the indicated
+PROCEDURE.
+
+This doesn't generate any code and should only appear once in your program.
+Also, it’s important to keep in mind this procedure could be called even
+before your initialization routines are executed.
+
+The only valid assumption is that every single variable is zero after
+booting. It's your responsibility that the code doesn't take too long to
+execute, otherwise video frame interrupts will accumulate, and your memory
+stack will overflow.
+
+If you are using bank-switching the procedure should be located in bank 0
+(this is after BANK ROM and before any BANK number statement).
 
 ```basic
-  VPOKE address,data
-```
-
-     Poke VRAM with data.
-
-```basic
-  WAIT
-```
-  
-     Waits for the next frame interruption (1/60 of a second for NTSC or 1/50
-     of a second for PAL)
-
-```basic
-  OPTION WARNINGS ON
-```
-
-```basic
-  OPTION WARNINGS OFF
-```
-
-     Enable/disable the compilation warnings. Note that if you disable warnings
-     at the end of your program, you won't have the list of non-used variables.
-
-```basic
-  OPTION EXPLICIT
-```
-
-```basic
-  OPTION EXPLICIT ON
-```
-
-```basic
-  OPTION EXPLICIT OFF
-```
-
-     Makes it mandatory to declare each variable with DIM before said variable
-     can be used.
-
-```basic
-  DIM variable
-```
-
-```basic
-  DIM variable[,variable]
+POKE address,data
 ```
   
-     Declares a variable.
-     
-     Useful in combination with OPTION EXPLICIT.
-     
+Poke memory with data.
+
 ```basic
-  DIM var(size)
+VPOKE address,data
+```
+
+Poke VRAM with data.
+
+```basic
+WAIT
 ```
   
-     Creates an array of data called 'var' of 'size' elements.
-     Counting starts on zero, so DIM A(10) creates an array of 0 to 9.
-     
-     Also you can create arrays of 16-bits numbers, using the # sign
-     as the first letter of the array name DIM #BIG(10)
+Waits for the next frame interruption (1/60 of a second for NTSC or 1/50
+of a second for PAL)
 
-     The array can be accessed as follows:
+```basic
+OPTION WARNINGS ON
+```
+
+```basic
+OPTION WARNINGS OFF
+```
+
+Enable/disable the compilation warnings. Note that if you disable warnings
+at the end of your program, you won't have the list of non-used variables.
+
+```basic
+OPTION EXPLICIT
+```
+
+```basic
+OPTION EXPLICIT ON
+```
+
+```basic
+OPTION EXPLICIT OFF
+```
+
+Makes it mandatory to declare each variable with DIM before said variable
+can be used.
+
+```basic
+DIM variable
+```
+
+```basic
+DIM variable[,variable]
+```
+  
+Declares a variable.
+
+Useful in combination with OPTION EXPLICIT.
      
 ```basic
-         A(1)=A(1)+5
-         A(X)=A(Y)-2
+DIM var(size)
+```
+  
+Creates an array of data called 'var' of 'size' elements.
+Counting starts on zero, so DIM A(10) creates an array of 0 to 9.
+
+Also you can create arrays of 16-bits numbers, using the # sign
+as the first letter of the array name DIM #BIG(10)
+
+The array can be accessed as follows:
+     
+```basic
+A(1)=A(1)+5
+A(X)=A(Y)-2
 ```
          
-     The DIM statement is like a directive, it doesn't generate code
-     and it can appear anywhere in the program. The definition will start
-     from the line of the DIM statement.
+The DIM statement is like a directive, it doesn't generate code
+and it can appear anywhere in the program. The definition will start
+from the line of the DIM statement.
 
 ```basic
-  RESTORE label
+RESTORE label
 ```
 
-     Restores the READ pointer to start at the provided label.
+Restores the READ pointer to start at the provided label.
 
 ```basic
-  READ var
+READ var
 ```
 
 ```basic
-  READ BYTE var
+READ BYTE var
 ```
 
-     Reads a 16-bit value and puts it into the variable var.
+Reads a 16-bit value and puts it into the variable var.
 
-     It can also read an 8-bit value and put it into the variable var.
+It can also read an 8-bit value and put it into the variable var.
 
-     Make sure you pair correctly READ/DATA and READ BYTE/DATA BYTE,
-     as otherwise the internal pointer will get desynchronized.
+Make sure you pair correctly READ/DATA and READ BYTE/DATA BYTE,
+as otherwise the internal pointer will get desynchronized.
 
 
 ```basic
-  DATA constant_expr[,constant_expr]
-  DATA BYTE constant_expr[,constant_expr]
-  DATA BYTE string
-  DATA VARPTR a
-  DATA VARPTR b(constant_expr)
+DATA constant_expr[,constant_expr]
+DATA BYTE constant_expr[,constant_expr]
+DATA BYTE string
+DATA VARPTR a
+DATA VARPTR b(constant_expr)
 ```
 
-     Defines 16-bit data to be stored in program memory, or also 8-bit data.
+Defines 16-bit data to be stored in program memory, or also 8-bit data.
 
-     DATA statements should be referred with a label starting with the # sign,
-     and DATA BYTE statements should be referred to with a label not starting
-     with the # sign.
+DATA statements should be referred with a label starting with the # sign,
+and DATA BYTE statements should be referred to with a label not starting
+with the # sign.
 
-     All data contained in DATA can also be accessed using the familiar
-     array-indexing syntax, like this:
+All data contained in DATA can also be accessed using the familiar
+array-indexing syntax, like this:
   
 ```basic
-       FOR A=0 TO 4
-       PRINT AT #TABLE(A),"Z"
-       NEXT A
-      
-       #TABLE:
-       DATA 21,42,63,84,105
+FOR A=0 TO 4
+PRINT AT #TABLE(A),"Z"
+NEXT A
+
+#TABLE:
+DATA 21,42,63,84,105
 ```
 
 ```basic
-  DEFINE CHAR char_num,total,label
+DEFINE CHAR char_num,total,label
 ```
 
 ```basic
-  DEFINE CHAR char_num,total,VARPTR 
-array(expr)
+DEFINE CHAR char_num,total,VARPTR array(expr)
 ```
 
 ```basic
